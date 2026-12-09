@@ -552,7 +552,7 @@ async def search_businesses(
 
                 sql = f"""
                     SELECT 
-                        e.id, e.razonSocial, e.latitud, e.longitud, e.direccion, 
+                        e.id, e.razonSocial, e.usuario, e.latitud, e.longitud, e.direccion, 
                         e.acercaDeNosotros, e.rutaLogo, e.facebookUrl, e.instagramUrl, e.tiktokUrl, e.whatsappNumber,
                         COALESCE(MAX(ce.nombre), MAX(ce2.nombre)) AS categoria
                         {dist_sql}
@@ -562,7 +562,7 @@ async def search_businesses(
                     LEFT JOIN categoriaempresa ce2 ON acc.idCategoriaCompany = ce2.id
                     {full_where}
                     {city_filter}
-                    GROUP BY e.id, e.razonSocial, e.latitud, e.longitud, e.direccion, e.acercaDeNosotros, e.rutaLogo, e.facebookUrl, e.instagramUrl, e.tiktokUrl, e.whatsappNumber
+                    GROUP BY e.id, e.razonSocial, e.usuario, e.latitud, e.longitud, e.direccion, e.acercaDeNosotros, e.rutaLogo, e.facebookUrl, e.instagramUrl, e.tiktokUrl, e.whatsappNumber
                     ORDER BY {"distance_km ASC" if dist_sql else "e.razonSocial ASC"}
                     LIMIT 40
                 """
@@ -630,6 +630,8 @@ async def search_businesses(
                         results.append(
                             {
                                 "id": row["id"],
+                                # Perfil público en NexiService: /{usuario}.
+                                "usuario": row.get("usuario"),
                                 "name": name,
                                 "razonSocial": name,
                                 "category": row["categoria"] or "Negocio",

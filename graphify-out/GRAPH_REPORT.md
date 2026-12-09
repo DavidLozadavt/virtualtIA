@@ -1,16 +1,16 @@
-# Graph Report - virtualtIA  (2026-11-17)
+# Graph Report - virtualtIA  (2026-12-09)
 
 ## Corpus Check
-- 254 files · ~409,959 words
+- 259 files · ~416,319 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 7275 nodes · 14920 edges · 396 communities (380 shown, 16 thin omitted)
-- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 1373 edges (avg confidence: 0.51)
+- 7417 nodes · 15144 edges · 426 communities (397 shown, 29 thin omitted)
+- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 1383 edges (avg confidence: 0.51)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `aece38a1`
+- Built from commit: `c4002089`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -394,13 +394,43 @@
 - [[_COMMUNITY_Community 386|Community 386]]
 - [[_COMMUNITY_Community 387|Community 387]]
 - [[_COMMUNITY_Community 388|Community 388]]
+- [[_COMMUNITY_Community 389|Community 389]]
 - [[_COMMUNITY_Community 390|Community 390]]
 - [[_COMMUNITY_Community 391|Community 391]]
 - [[_COMMUNITY_Community 392|Community 392]]
 - [[_COMMUNITY_Community 393|Community 393]]
 - [[_COMMUNITY_Community 394|Community 394]]
+- [[_COMMUNITY_Community 395|Community 395]]
 - [[_COMMUNITY_Community 396|Community 396]]
 - [[_COMMUNITY_Community 397|Community 397]]
+- [[_COMMUNITY_Community 398|Community 398]]
+- [[_COMMUNITY_Community 399|Community 399]]
+- [[_COMMUNITY_Community 400|Community 400]]
+- [[_COMMUNITY_Community 401|Community 401]]
+- [[_COMMUNITY_Community 402|Community 402]]
+- [[_COMMUNITY_Community 403|Community 403]]
+- [[_COMMUNITY_Community 404|Community 404]]
+- [[_COMMUNITY_Community 405|Community 405]]
+- [[_COMMUNITY_Community 406|Community 406]]
+- [[_COMMUNITY_Community 407|Community 407]]
+- [[_COMMUNITY_Community 408|Community 408]]
+- [[_COMMUNITY_Community 409|Community 409]]
+- [[_COMMUNITY_Community 410|Community 410]]
+- [[_COMMUNITY_Community 411|Community 411]]
+- [[_COMMUNITY_Community 412|Community 412]]
+- [[_COMMUNITY_Community 413|Community 413]]
+- [[_COMMUNITY_Community 414|Community 414]]
+- [[_COMMUNITY_Community 415|Community 415]]
+- [[_COMMUNITY_Community 416|Community 416]]
+- [[_COMMUNITY_Community 417|Community 417]]
+- [[_COMMUNITY_Community 418|Community 418]]
+- [[_COMMUNITY_Community 419|Community 419]]
+- [[_COMMUNITY_Community 420|Community 420]]
+- [[_COMMUNITY_Community 421|Community 421]]
+- [[_COMMUNITY_Community 422|Community 422]]
+- [[_COMMUNITY_Community 423|Community 423]]
+- [[_COMMUNITY_Community 424|Community 424]]
+- [[_COMMUNITY_Community 425|Community 425]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `ConversationState` - 130 edges
@@ -410,21 +440,21 @@
 5. `BaseStage` - 85 edges
 6. `get_connection()` - 83 edges
 7. `ConceptKind` - 77 edges
-8. `VoiceCallRuntime` - 74 edges
+8. `VoiceCallRuntime` - 75 edges
 9. `TurnOrchestrator` - 65 edges
 10. `CallSession` - 57 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `float` --uses--> `ChatService`  [INFERRED]
-  api/routers/main.py → services/chat_service.py
-- `str` --uses--> `ChatService`  [INFERRED]
-  api/routers/main.py → services/chat_service.py
 - `bytes` --uses--> `BargeInHandler`  [INFERRED]
   services/voice/barge_in.py → core/conversation_repair.py
 - `float` --uses--> `Decision`  [INFERRED]
   services/voice/filters.py → core/location_match.py
 - `Geocoding State Machine (NORMALIZING→CACHE_LOOKUP→RESOLVING→CONTEXT_GATHERING→CONFIRMING→RESOLVED)` --semantically_similar_to--> `Twilio Sessions in Memory with asyncio.Lock — ADR-004`  [INFERRED] [semantically similar]
   docs/geocoding/01-architecture.md → ARCHITECTURE.md
+- `Tool Contract Definition (CONTRIBUTING guide)` --semantically_similar_to--> `Tool Contract (TOOL_NAME, TOOL_SCHEMA, execute)`  [INFERRED] [semantically similar]
+  CONTRIBUTING.md → ARCHITECTURE.md
+- `get_db()` --calls--> `get_connection()`  [EXTRACTED]
+  api/dependencies.py → core/database.py
 
 ## Import Cycles
 - 1-file cycle: `main.py -> main.py`
@@ -440,15 +470,15 @@
 - **All Lyra Project YAML Configurations** — projects_intellitaxi_yaml, projects_nexiservice_yaml, projects_rentus_yaml, projects_schoolsena_yaml [EXTRACTED 1.00]
 - **Lyra Hybrid Engine Processing Flow** — architecture_intent_router, architecture_interceptor_pattern, architecture_tool_registry, architecture_orchestrator_layer, architecture_llm_as_fallback [EXTRACTED 1.00]
 
-## Communities (396 total, 16 thin omitted)
+## Communities (426 total, 29 thin omitted)
 
 ### Community 0 - "Twilio Voice Router"
 Cohesion: 0.04
-Nodes (62): FrameSlicer, Reagrupa un flujo continuo en tramas de exactamente `frame_size`.      Las mue, BaseStage, FrameContext, Estado compartido por bloque, escrito por el pipeline y leído por etapas., Base común: nombre, tasa declarada, latencia nula y reset vacío., Protocol, bool (+54 more)
+Nodes (63): FrameSlicer, Reagrupa un flujo continuo en tramas de exactamente `frame_size`.      Las mue, BaseStage, FrameContext, Estado compartido por bloque, escrito por el pipeline y leído por etapas., Base común: nombre, tasa declarada, latencia nula y reset vacío., Protocol, bool (+55 more)
 
 ### Community 1 - "Geocoding Types & Candidates"
 Cohesion: 0.04
-Nodes (58): _find_anchored_id_in_messages(), Busca el último ID de negocio anclado en el historial de mensajes., _handle_bare_confirmation(), _handle_business_identity(), _handle_get_business_availability(), _handle_get_business_reviews(), _handle_get_business_services(), _handle_get_service_info() (+50 more)
+Nodes (77): _find_anchored_id_in_messages(), _is_generic_query(), _normalize(), _normalize_time(), orchestrator/interceptors/helpers.py ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ Uti, Reconstruye el contexto completo de una reserva en curso desde el historial., Normaliza una cadena de hora a formato HH:MM., Delegación a la utilidad global de normalización de texto. (+69 more)
 
 ### Community 2 - "STT Enhancement & Local Search"
 Cohesion: 0.09
@@ -459,16 +489,16 @@ Cohesion: 0.08
 Nodes (14): Remuestreador polifásico con estado — apto para flujo continuo.      `resample, StreamResampler, Retardo estructural total del pipeline., Procesa un bloque PCM16 y devuelve (PCM16 procesado, contexto)., Procesa un bloque float32 y devuelve el resultado (puede ser vacío)., Retardo estructural que introduce la etapa, en milisegundos., StageStats, bool (+6 more)
 
 ### Community 4 - "Browser Voice & TTS"
-Cohesion: 0.07
-Nodes (35): AsyncOpenAI, _clean_for_tts(), _edge_tts_sync_bytes(), _is_gibberish(), bool, bytes, float, str (+27 more)
+Cohesion: 0.09
+Nodes (26): AsyncOpenAI, _clean_for_tts(), _edge_tts_sync_bytes(), _is_gibberish(), bool, bytes, float, str (+18 more)
 
 ### Community 5 - "App Config & Logging"
-Cohesion: 0.11
-Nodes (17): get_conversation_history(), Fetch recent messages for a conversation, ordered chronologically.     Returns, Fetch recent messages for a conversation, ordered chronologically.     Returns, Fetch recent messages for a conversation, ordered chronologically.     Returns, Fetch recent messages for a conversation, ordered chronologically.     Returns, Fetch recent messages for a conversation, ordered chronologically.     Returns, Returns the conversation history for a given session., Returns the conversation history for a given session. (+9 more)
+Cohesion: 0.08
+Nodes (21): Any, bytes, Settings, Returns the conversation history for a given session., Returns the conversation history for a given session., Returns the conversation history for a given session., Returns the conversation history for a given session., La voz de la personalidad activa, en bytes MP3. (+13 more)
 
 ### Community 6 - "Scheduling & Shared Utils"
 Cohesion: 0.05
-Nodes (73): orchestrator/tool_runner.py — Agent loop con límite estricto de herramientas., Normaliza fecha/hora preferidas desde args del LLM o el historial reciente., Normaliza fecha/hora preferidas desde args del LLM o el historial reciente., Normaliza fecha/hora preferidas desde args del LLM o el historial reciente., _resolve_schedule_datetime(), build_schedule_clarification(), extract_session_today(), extract_session_user_id() (+65 more)
+Nodes (71): str, Configura un logger estándar con salida a consola y archivo rotativo., setup_logger(), _build_schedule_clarification(), orchestrator/tool_runner.py — Agent loop con límite estricto de herramientas., Normaliza fecha/hora preferidas desde args del LLM o el historial reciente., Normaliza fecha/hora preferidas desde args del LLM o el historial reciente., Normaliza fecha/hora preferidas desde args del LLM o el historial reciente. (+63 more)
 
 ### Community 7 - "Popayan Geodata Index"
 Cohesion: 0.08
@@ -476,39 +506,39 @@ Nodes (66): _align(), _decode_mp3(), _energy_db(), ensure_corpus(), _envelope_db
 
 ### Community 8 - "Nexiservice Booking Interceptor"
 Cohesion: 0.06
-Nodes (30): bytes, str, FakeBackend, FakeESLClient, FakeGeocoder, FakeSTT, FakeWebSocket, _final() (+22 more)
+Nodes (32): int, str, Task, Fachada de sesiones — memoria o Redis según VOICE_SESSION_STORE., Fachada de sesiones — memoria o Redis según VOICE_SESSION_STORE., Fachada de sesiones — memoria o Redis según VOICE_SESSION_STORE., SessionStore, FakeBackend (+24 more)
 
 ### Community 9 - "Admin Session Management"
 Cohesion: 0.05
 Nodes (97): float_to_pcm16(), float32 en [-1, 1] → PCM16 little-endian, con recorte duro., CaptureEnhancer, Fachada por llamada: PCM sucio entra, PCM apto para el STT sale.      Además r, Nuevo turno de escucha: limpia estados que no deben cruzar turnos., AudioPipeline, Ejecuta una secuencia de etapas sobre un flujo PCM16 continuo.      Contrato d, Reinicia el estado de todas las etapas (nuevo turno de escucha). (+89 more)
 
 ### Community 10 - "Nexiservice Tools"
-Cohesion: 0.10
-Nodes (26): _affordable_tokens(), _describe_api_error(), LLMEngine, float, int, str, core/llm_engine.py — Tool calling para LLMs (OpenRouter/OpenAI-compatible).  N, Única salida HTTP hacia el modelo.          Antes de llamar comprueba el tope (+18 more)
+Cohesion: 0.11
+Nodes (24): _affordable_tokens(), _describe_api_error(), LLMEngine, float, int, str, core/llm_engine.py — Tool calling para LLMs (OpenRouter/OpenAI-compatible).  N, Única salida HTTP hacia el modelo.          Antes de llamar comprueba el tope (+16 more)
 
 ### Community 11 - "Admin Config Management"
 Cohesion: 0.07
-Nodes (36): clear_cache(), ConfigUpdate, create_version(), get_config(), _get_config_value(), _get_current_version(), get_status(), health_check() (+28 more)
+Nodes (39): clear_cache(), ConfigUpdate, create_version(), get_config(), _get_config_value(), _get_current_version(), get_status(), health_check() (+31 more)
 
 ### Community 12 - "Conversation Repair"
 Cohesion: 0.06
-Nodes (36): BargeInHandler, ConversationMemory, ConversationRepair, get_progressive_retry_message(), get_repair_message(), bool, float, int (+28 more)
+Nodes (34): BargeInHandler, ConversationRepair, get_progressive_retry_message(), get_repair_message(), bool, float, int, str (+26 more)
 
 ### Community 13 - "Voice Session State"
-Cohesion: 0.06
-Nodes (50): LLMUnavailable, El modelo no pudo responder.      Existe para que la causa deje de confundirse, El modelo no pudo responder.      Existe para que la causa deje de confundirse, ExplodingEngine, FakeEngine, tests/test_assistant_resilience.py — Qué ve el usuario cuando algo falla.  Un, Las fichas de una búsqueda previa no acompañan a un mensaje de fallo., Antes se devolvía una plantilla y el turno terminaba ahí. Un asistente de     ve (+42 more)
+Cohesion: 0.05
+Nodes (55): LLMUnavailable, El modelo no pudo responder.      Existe para que la causa deje de confundirse, El modelo no pudo responder.      Existe para que la causa deje de confundirse, ExplodingEngine, FakeEngine, tests/test_assistant_resilience.py — Qué ve el usuario cuando algo falla.  Un, Las fichas de una búsqueda previa no acompañan a un mensaje de fallo., Antes se devolvía una plantilla y el turno terminaba ahí. Un asistente de     ve (+47 more)
 
 ### Community 14 - "Booking Flow Tests"
-Cohesion: 0.14
-Nodes (53): OpenAIRealtimeSTT, RuntimeError, bytes, AsyncClient, bool, bytes, CallSession, float (+45 more)
+Cohesion: 0.19
+Nodes (45): OpenAIRealtimeSTT, RuntimeError, AsyncClient, bool, bytes, CallSession, float, object (+37 more)
 
 ### Community 15 - "SENA Learning Tools"
 Cohesion: 0.12
 Nodes (24): _consulta(), get_ambientes(), get_capacidades(), get_carpetas_viajeras(), get_centros_formacion(), get_configuracion_inscripcion(), get_configuracion_pagos(), get_informes_instructores() (+16 more)
 
 ### Community 16 - "Main Router & Database"
-Cohesion: 0.11
-Nodes (35): _download(), download_media_by_id(), download_media_by_url(), download_media_via_backend(), _get_bytes(), normalize_media_mime(), bytes, int (+27 more)
+Cohesion: 0.15
+Nodes (18): Transcribe una nota de voz con el motor STT existente y aplica los mismos     f, Nota de voz → texto. Acepta media_id o una media_url ya resuelta.      Devuelv, transcribe_voice_note(), voice_note_to_text(), _FakeEngine, _patch_engine(), tests/test_whatsapp_voice_note.py — Notas de voz de WhatsApp.  Verifica que la, El token de Meta vive en telecom_configs del backend, no en Lyra. (+10 more)
 
 ### Community 17 - "Tool Adapter & Registry"
 Cohesion: 0.08
@@ -519,16 +549,16 @@ Cohesion: 0.09
 Nodes (48): bool, float, int, Request, str, BackgroundTasks, abbreviate_street_type(), clean_map_location() (+40 more)
 
 ### Community 19 - "Address Normalization Core"
-Cohesion: 0.06
-Nodes (43): _catalog_available(), _no_live_llm(), bool, tests/test_semantic_routing.py — El router y las herramientas, ya integrados.  L, La comprobación de fondo: nada de lo que el usuario escribe llega crudo a     un, Órdenes a la pantalla: deterministas, sin coste y sin interpretación., Sin resolutor: se mide lo que el sistema entiende por sí mismo., Aunque la invoque el LLM, una frase conversacional no se convierte en SQL. (+35 more)
+Cohesion: 0.11
+Nodes (27): _catalog_available(), _no_live_llm(), bool, tests/test_semantic_routing.py — El router y las herramientas, ya integrados.  L, La comprobación de fondo: nada de lo que el usuario escribe llega crudo a     un, Órdenes a la pantalla: deterministas, sin coste y sin interpretación., Sin resolutor: se mide lo que el sistema entiende por sí mismo., Aunque la invoque el LLM, una frase conversacional no se convierte en SQL. (+19 more)
 
 ### Community 20 - "Tool Runner Utilities"
-Cohesion: 0.04
-Nodes (56): _build_schedule_clarification(), _compact_tool_output(), _extract_session_user_id(), _extract_tastes_from_history(), _find_anchored_id_in_messages(), _get_recent_user_messages(), _is_generic_query(), _local_default_reply() (+48 more)
+Cohesion: 0.05
+Nodes (42): _compact_tool_output(), _extract_session_user_id(), _extract_tastes_from_history(), _is_generic_query(), _local_default_reply(), _match_property_id_in_reply(), _normalize(), bool (+34 more)
 
 ### Community 21 - "LLM Engine & Middleware"
-Cohesion: 0.09
-Nodes (39): bool, float, str, best_match(), in_stem_set(), phonetic(), phonetic_stem(), phrase_overlap() (+31 more)
+Cohesion: 0.08
+Nodes (49): bool, float, str, bool, str, best_match(), normalize(), phonetic() (+41 more)
 
 ### Community 22 - "Rentus Property Tools"
 Cohesion: 0.11
@@ -536,15 +566,15 @@ Nodes (20): get_property_detail(), GetPropertyDetailTool, _parse_properties_from
 
 ### Community 23 - "Streaming STT Pipeline"
 Cohesion: 0.04
-Nodes (74): bool, int, str, analyze(), _analyze_plain(), _assign_roles(), _contains_phrase(), _content_residue() (+66 more)
+Nodes (77): bool, int, str, in_stem_set(), Pertenencia tolerante de una raíz a un conjunto de raíces., Pertenencia tolerante de una raíz a un conjunto de raíces., analyze(), _analyze_plain() (+69 more)
 
 ### Community 24 - "IntelliTaxi Tools"
-Cohesion: 0.05
-Nodes (82): _clean_barrio(), _clean_stt_text(), _compose_street(), _compound_num_replace(), _correct_speech(), extract_address_llm(), extract_datetime_local(), extract_datetime_with_llm() (+74 more)
+Cohesion: 0.08
+Nodes (55): _clean_barrio(), _clean_stt_text(), _compose_street(), _compound_num_replace(), _correct_speech(), extract_address_llm(), extract_datetime_local(), extract_datetime_with_llm() (+47 more)
 
 ### Community 25 - "Orchestrator Tool Runner"
 Cohesion: 0.07
-Nodes (54): count_phrase(), each_one(), _fold(), is_feminine(), _is_infinitive(), natural_list(), one_line(), pluralize_es() (+46 more)
+Nodes (53): count_phrase(), each_one(), _fold(), is_feminine(), _is_infinitive(), natural_list(), one_line(), pluralize_es() (+45 more)
 
 ### Community 26 - "API Dependency Injection"
 Cohesion: 0.09
@@ -555,8 +585,8 @@ Cohesion: 0.08
 Nodes (25): 1. Filosofía de Diseño, 2. El Motor Híbrido — Cerebro Rápido + Cerebro Lento, 3. Capas del Sistema, 4. Patrones Implementados, 5. Flujos de Datos Detallados, 6. Gestión de Configuración, 7. Observabilidad, 8. Decisiones Arquitectónicas (ADRs) (+17 more)
 
 ### Community 28 - "Navigation & UI Tools"
-Cohesion: 0.04
-Nodes (52): get_business_mission_vision(), get_business_professionals(), get_business_reviews(), get_business_services(), get_professional_info(), get_service_info(), get_service_professionals(), _not_found() (+44 more)
+Cohesion: 0.09
+Nodes (21): _handle_get_professional_info(), _handle_set_city(), ¿Quién es Laura?" — el perfil de quien va a atender., El usuario dice en qué ciudad está: se anota y se usa en las búsquedas siguiente, ¿Quién es Laura?" — el perfil de quien va a atender., ¿Quién es Laura?" — el perfil de quien va a atender., El usuario dice en qué ciudad está: se anota y se usa en las búsquedas siguiente, El usuario dice en qué ciudad está: se anota y se usa en las búsquedas siguiente (+13 more)
 
 ### Community 29 - "Adaptive Endpoint Control"
 Cohesion: 0.16
@@ -564,11 +594,11 @@ Nodes (47): _ambiguous_session(), FakeBackend, FakeGeocoder, _geo(), _geo_coords
 
 ### Community 30 - "Context Builder & Prompt"
 Cohesion: 0.07
-Nodes (87): accessible(), _ambas(), _ask_next(), _camel(), _content(), _continue_create(), _df(), _do_create() (+79 more)
+Nodes (85): accessible(), _ambas(), _ask_next(), _camel(), _content(), _continue_create(), _df(), _do_create() (+77 more)
 
 ### Community 31 - "Response Engine & Templates"
-Cohesion: 0.10
-Nodes (14): get_esl_client(), Lyra Voice V2 — motor conversacional de voz streaming full-duplex.  Arquitectu, Conduce una llamada completa sobre el WS de mod_audio_stream., Generación anticipada: NLU + geocoding especulativo sobre el parcial., Cierra la escucha: descarta audio/eventos entrantes, sin STT,         endpointi, Reabre la escucha una vez terminada la respuesta. Descarta cualquier         es, Emite el mensaje de espera ANTES de cualquier procesamiento pesado y,         c, Escoge un mensaje de continuidad acorde al PROCESO real en ejecución,         s (+6 more)
+Cohesion: 0.06
+Nodes (29): get_esl_client(), get_audio_file_store(), Lyra Voice V2 — motor conversacional de voz streaming full-duplex.  Arquitectu, _is_street_text(), Conduce una llamada completa sobre el WS de mod_audio_stream., Conduce una llamada completa sobre el WS de mod_audio_stream., Generación anticipada: NLU + geocoding especulativo sobre el parcial., Generación anticipada: NLU + geocoding especulativo sobre el parcial. (+21 more)
 
 ### Community 32 - "Architecture Overview Docs"
 Cohesion: 0.14
@@ -579,8 +609,8 @@ Cohesion: 0.15
 Nodes (15): Motor Híbrido — Cerebro Rápido + Cerebro Lento, Intent Router (Regex + Keywords Classifier), Interceptor Pattern (AOP-lite Pre/Post LLM), LegacyToolAdapter — Gradual Migration Pattern, LLM as Auxiliary Fallback — ADR-002, Orchestrator Layer (orchestrator/), Tool Contract (TOOL_NAME, TOOL_SCHEMA, execute), Tool Registry with Auto-Discovery (+7 more)
 
 ### Community 34 - "LLM Utility Functions"
-Cohesion: 0.07
-Nodes (48): lee(), _no_live_llm(), ConversationState, str, tests/test_intent_priority.py — La intención de AHORA manda sobre el flujo de an, La conversación entera del informe, turno por turno.      Ninguno de los cuatr, Con la reserva abierta y la hora pedida, "no quiero agendar" la termina., No quiero agendar" a secas no pide nada nuevo, pero cierra lo abierto. (+40 more)
+Cohesion: 0.11
+Nodes (35): lee(), ConversationState, tests/test_intent_priority.py — La intención de AHORA manda sobre el flujo de an, La conversación entera del informe, turno por turno.      Ninguno de los cuatr, Con la reserva abierta y la hora pedida, "no quiero agendar" la termina., No quiero agendar" a secas no pide nada nuevo, pero cierra lo abierto., Un negocio en foco viene de haberlo mostrado, no de haberlo elegido.      Con, Estado: se pidió la hora. El usuario pregunta otra cosa.      Ni se lee como h (+27 more)
 
 ### Community 35 - "Geocoding Architecture Docs"
 Cohesion: 0.14
@@ -591,28 +621,28 @@ Cohesion: 0.13
 Nodes (21): call_llm(), call_llm_async(), extract_json_object(), get_async_openai_client(), get_model(), get_openai_client(), Any, float (+13 more)
 
 ### Community 37 - "SENA Interceptors"
-Cohesion: 0.07
-Nodes (100): _agregar(), aplicar(), aplicar_tipo(), _campo(), _cap(), clave_de(), _comparable(), desde_estructura() (+92 more)
+Cohesion: 0.11
+Nodes (50): _agregar(), aplicar(), aplicar_tipo(), _campo(), _cap(), clave_de(), _comparable(), desde_estructura() (+42 more)
 
 ### Community 38 - "Audio Quality Profiling"
-Cohesion: 0.04
-Nodes (46): _alias_covers_input(), AudioQualityProfile, bool, True si el usuario usa frases muy cortas., Perfil de calidad de audio de una llamada.     Se actualiza turn a turn para ad, True si la llamada tiene calidad consistentemente baja., True si la llamada tiene calidad consistentemente baja., True si el usuario habla en frases largas (muchas palabras por turno). (+38 more)
+Cohesion: 0.03
+Nodes (56): _alias_covers_input(), AudioQualityProfile, bool, True si el usuario usa frases muy cortas., Perfil de calidad de audio de una llamada.     Se actualiza turn a turn para ad, Recomienda el speechTimeout de Twilio basado en el perfil del usuario., True si la llamada tiene calidad consistentemente baja., True si la llamada tiene calidad consistentemente baja. (+48 more)
 
 ### Community 39 - "Streaming Pipeline Entry"
 Cohesion: 0.04
-Nodes (55): _asks_to_book(), _distance_phrase(), _focus_business(), _handle_care_search(), _handle_compare_businesses(), _handle_recommend_businesses(), _marked(), _rating_label() (+47 more)
+Nodes (64): _asks_to_book(), _focus_business(), _handle_compare_businesses(), _handle_recommend_businesses(), _present_businesses(), _rating_label(), Fija una empresa como el centro de la conversación., Fija una empresa como el centro de la conversación. (+56 more)
 
 ### Community 40 - "Interceptor Manager"
 Cohesion: 0.19
 Nodes (16): Marca la respuesta con el proyecto que la produjo., Runs logic before tool execution (e.g. arg patching, guards).     Called from t, Runs logic after tool execution (e.g. updating UI state, map center)., Runs the pre-LLM interceptor of THIS project. Returns a response dict if interce, Runs logic before tool execution (e.g. arg patching, guards).     Called from t, Runs logic after tool execution (e.g. updating UI state, map center)., Runs logic before tool execution (e.g. arg patching, guards).     Called from t, Runs logic after tool execution (e.g. updating UI state, map center). (+8 more)
 
 ### Community 41 - "Colombian Address Extraction"
-Cohesion: 0.07
-Nodes (72): Analysis, Any, bool, ConversationState, str, Understanding, GroundedConcept, Grounding (+64 more)
+Cohesion: 0.09
+Nodes (55): Analysis, Any, bool, ConversationState, str, Understanding, _LazyActs, bool (+47 more)
 
 ### Community 42 - "Chat Service"
-Cohesion: 0.17
-Nodes (12): _content_for_grounding(), Quita del contenido la ciudad, que ya se maneja como filtro aparte., Quita del contenido la ciudad, que ya se maneja como filtro aparte., Quita del contenido la ciudad, que ya se maneja como filtro aparte., Quita del contenido la ciudad, que ya se maneja como filtro aparte., Quita del contenido la ciudad, que ya se maneja como filtro aparte., Quita del contenido la ciudad, que ya se maneja como filtro aparte., Quita del contenido la ciudad, que ya se maneja como filtro aparte. (+4 more)
+Cohesion: 0.06
+Nodes (31): GroundedConcept, _content_for_grounding(), Con qué términos consultar la base de datos.      Lo normal es usar la etiquet, Quita del contenido la ciudad, que ya se maneja como filtro aparte., Quita del contenido la ciudad, que ya se maneja como filtro aparte., Con qué términos consultar la base de datos.      Lo normal es usar la etiqueta, Con qué términos consultar la base de datos.      Lo normal es usar la etiqueta, Quita del contenido la ciudad, que ya se maneja como filtro aparte. (+23 more)
 
 ### Community 43 - "Geocoding Overview & Rentus"
 Cohesion: 0.18
@@ -627,32 +657,36 @@ Cohesion: 0.11
 Nodes (18): Archivos ACTUALIZADOS, Archivos NO MODIFICADOS (pero relacionados), Archivos NUEVOS, Archivos REESCRITOS, `core/address_utils.py`, `core/address_utils.py`, `core/geo_types.py`, `core/geocoder_service.py` (+10 more)
 
 ### Community 46 - "Response Generation"
-Cohesion: 0.10
-Nodes (16): int, str, Telephony services — contratos de negocio compartidos del canal de voz.  El mo, CallSession, GeoSessionSnapshot, _MemoryBackend, Almacén de sesiones de llamada por call_uuid.  Soporta memoria (desarrollo) y, Fachada de sesiones — memoria o Redis según VOICE_SESSION_STORE. (+8 more)
+Cohesion: 0.11
+Nodes (9): int, str, Telephony services — contratos de negocio compartidos del canal de voz.  El mo, GeoSessionSnapshot, _MemoryBackend, Almacén de sesiones de llamada por call_uuid.  Soporta memoria (desarrollo) y, Snapshot serializable del estado geo de una sesión., Snapshot serializable del estado geo de una sesión. (+1 more)
 
 ### Community 47 - "Project Configurations"
-Cohesion: 0.09
-Nodes (23): _directory_overview(), _domain_label(), _domain_word(), Cómo nombrarle al usuario lo que se buscó.      Se usa la etiqueta real del ca, Cómo nombrarle al usuario lo que se buscó.      Se usa la etiqueta real del ca, Cómo nombrarle al usuario lo que se buscó.      Se usa la etiqueta real del ca, Cómo nombrarle al usuario lo que se buscó.      Se usa la etiqueta real del ca, Cómo nombrarle al usuario lo que se buscó.      Se usa la etiqueta real del ca (+15 more)
+Cohesion: 0.05
+Nodes (41): _directory_overview(), _domain_label(), _domain_word(), _handle_semantic_clarify(), Cómo nombrarle al usuario lo que se buscó.      Se usa la etiqueta real del ca, Cómo nombrarle al usuario lo que se buscó.      Se usa la etiqueta real del ca, Cómo nombrarle al usuario lo que se buscó.      Se usa la etiqueta real del ca, Cómo nombrarle al usuario lo que se buscó.      Se usa la etiqueta real del ca (+33 more)
 
 ### Community 48 - "Appointment Utilities"
 Cohesion: 0.10
 Nodes (19): Arquitectura del Sistema, Convenciones de Desarrollo, Cómo Agregar un Nuevo Proyecto, Desarrollado por, Despliegue y Configuración, Estructura del Proyecto, Modelo externo, navegación y consumo, Motor de IA Híbrido (+11 more)
 
 ### Community 49 - "TTS Audio Router"
-Cohesion: 0.20
-Nodes (9): _is_correction_request(), _display(), bool, str, Almacenamiento de sesiones en memoria.     Reemplazar por RedisSessionStore cua, Cómo se le muestra un lugar al usuario.      Devuelve el display name si el te, SessionStore, WhatsappService (+1 more)
+Cohesion: 0.12
+Nodes (20): get_chat_service(), get_db(), get_llm(), get_settings(), get_tool_registries(), get_twilio_service(), get_whatsapp_service(), ChatService (+12 more)
 
 ### Community 50 - "Claude Dev Settings"
-Cohesion: 0.03
-Nodes (126): Analysis, Any, bool, ConversationState, str, Understanding, _answer_offer(), _ask_what_for() (+118 more)
+Cohesion: 0.04
+Nodes (108): Analysis, Any, bool, ConversationState, Grounding, int, PresentedItem, SemanticCatalog (+100 more)
 
 ### Community 51 - "Model Path Config"
 Cohesion: 0.19
 Nodes (9): float, FrameContext, int, ndarray, Tono dominante y confianza de sonoridad, por autocorrelación espectral., Peso por banda según su cercanía a un armónico de `f0`.          La distancia, Peso por banda según cuánto varía su envolvente (ritmo silábico)., Atenúa lo que no encaja con una voz: acordes, tonos sostenidos, zumbidos. (+1 more)
 
 ### Community 52 - "Barge-In Interruption"
-Cohesion: 0.06
-Nodes (42): _city_box(), find_by_kind(), find_care(), _format_logo(), _get_active_cities_data(), get_businesses_comparison(), rank_businesses_for(), rank_with_constraints() (+34 more)
+Cohesion: 0.04
+Nodes (50): medicina general' y 'Consulta Médica General' son lo mismo al hablar., test_las_palabras_vacias_no_cuentan_como_contenido(), test_una_palabra_se_reconoce_aunque_este_dicha_de_otra_forma(), _city_box(), find_by_kind(), _format_logo(), get_businesses_comparison(), bool (+42 more)
+
+### Community 53 - "Booking State"
+Cohesion: 0.22
+Nodes (7): GeoSessionState, in_urban_bbox(), in_wide_bbox(), bool, float, core/geo_types.py — Tipos del pipeline de geocodificación.  Separación de resp, Persiste entre turnos de conversación (WhatsApp / voz).     Se guarda en la ses
 
 ### Community 55 - "City Data Cache"
 Cohesion: 0.13
@@ -691,8 +725,8 @@ Cohesion: 0.13
 Nodes (28): tests/test_semantic_understanding.py — La comprensión debe generalizar.  Estas, Que el mensaje mencione un rubro no lo convierte en una búsqueda a secas.     A, …con una profesional que me pueda atender" no se puede perder., "Hospital" no aparece en la base —allí dice "Consultorios y Centros     Médicos, test_busqueda_por_nombre_de_servicio(), test_consulta_de_resenas(), test_consulta_de_servicios_del_negocio_en_foco(), test_consulta_por_el_equipo() (+20 more)
 
 ### Community 73 - "Community 73"
-Cohesion: 0.07
-Nodes (34): int, Request, RateLimitMiddleware, gateway/middleware.py — Rate limiting en memoria (dict + timestamp).  Simple i, Per-IP rate limiter.     max_requests: maximum requests per window.     window, float, str, Request (+26 more)
+Cohesion: 0.09
+Nodes (32): ChatRequest, ChatService, float, Request, str, BaseModel, chat(), geocode_api() (+24 more)
 
 ### Community 74 - "Community 74"
 Cohesion: 0.12
@@ -700,11 +734,11 @@ Nodes (21): 1. Lyra Python (.env), 2. Redis, 3. Dependencias Lyra, 4. Apagar Fre
 
 ### Community 75 - "Community 75"
 Cohesion: 0.03
-Nodes (100): bool, Request, str, WebSocket, audio_stream(), _echo_tokens(), _ensure_tts_prewarm(), _flush_audio_turn() (+92 more)
+Nodes (112): Any, bool, bytes, float, Request, str, WebSocket, audio_stream() (+104 more)
 
 ### Community 76 - "Community 76"
-Cohesion: 0.05
-Nodes (52): carry_over_context(), is_stale(), bool, orchestrator/memory_manager.py — CRUD historial en MySQL, compresión de contexto, ¿El hilo lleva tanto tiempo parado que ya no es la misma conversación?, ¿El hilo lleva tanto tiempo parado que ya no es la misma conversación?, Lo que de la conversación anterior sigue valiendo para este turno.      Devuel, Lo que de la conversación anterior sigue valiendo para este turno.      Devuel (+44 more)
+Cohesion: 0.04
+Nodes (57): BookingState, Estados posibles del flujo de reserva.     El estado se persiste en final_data[, Estados posibles del flujo de reserva.     El estado se persiste en final_data[, Estados posibles del flujo de reserva.     El estado se persiste en final_data[, Estados posibles del flujo de reserva.     El estado se persiste en final_data[, carry_over_context(), Lo que de la conversación anterior sigue valiendo para este turno.      Devuel, Lo que de la conversación anterior sigue valiendo para este turno.      Devuel (+49 more)
 
 ### Community 77 - "Community 77"
 Cohesion: 0.11
@@ -715,68 +749,68 @@ Cohesion: 0.14
 Nodes (13): 1. Forzar PCMU en el perfil SIP / gateway, 2. Desactivar VAD del perfil sofia, 3. Dialplan: codec, comfort-noise y AGC por llamada (recomendado), 4. (Si aplica) Quitar AGC/CNG residual, a) Trazar negociación SDP / codec activo, Archivos típicos a tocar en el servidor, b) Inspeccionar un canal en curso, c) Estado del perfil (+5 more)
 
 ### Community 79 - "Community 79"
-Cohesion: 0.05
-Nodes (76): normalize_address(), normalize_colombian_address(), Estandariza nomenclatura (Calle → Cl, etc.), Estandariza nomenclatura (Calle → Cl, etc.), Normaliza al formato colombiano estándar.     'carrera cuarta a el # 17 b 28' →, Normaliza al formato colombiano estándar.     'carrera cuarta a el # 17 b 28' →, Garantiza que el número de casa y el landmark sobrevivan hasta la query del, Render en palabras completas (`Carrera 5 #12-34`) para la ruta legacy de     Wh (+68 more)
+Cohesion: 0.07
+Nodes (45): _build_local_match_index(), looks_like_place(), Búsqueda local en el catálogo de barrios/landmarks de Popayán     (popayan_geod, Búsqueda local en el catálogo de barrios/landmarks de Popayán     (popayan_geod, Búsqueda local en el catálogo de barrios/landmarks de Popayán     (popayan_geod, Valida que `text` parezca una ubicación real en Popayán, para descartar     ext, Valida que `text` parezca una ubicación real en Popayán, para descartar     ext, Valida que `text` parezca una ubicación real en Popayán, para descartar     ext (+37 more)
 
 ### Community 80 - "Community 80"
-Cohesion: 0.03
-Nodes (91): bool, Comprende un mensaje del usuario en el contexto de su conversación., Comprende un mensaje del usuario en el contexto de su conversación., Comprende un mensaje del usuario en el contexto de su conversación., understand(), ConversationState, Lo que la conversación ya estableció.      Se persiste dentro de `final_data` (q, Lo que la conversación ya estableció.      Se persiste dentro de `final_data` (q (+83 more)
+Cohesion: 0.04
+Nodes (80): Comprende un mensaje del usuario en el contexto de su conversación., Comprende un mensaje del usuario en el contexto de su conversación., Comprende un mensaje del usuario en el contexto de su conversación., understand(), ConversationState, Lo que la conversación ya estableció.      Se persiste dentro de `final_data` (q, Lo que la conversación ya estableció.      Se persiste dentro de `final_data` (q, Lo que la conversación ya estableció.      Se persiste dentro de `final_data` (q (+72 more)
 
 ### Community 82 - "Community 82"
-Cohesion: 0.09
-Nodes (22): bool, float, int, object, str, Task, Parseo/validación del NLU y clasificador determinista de degradación., test_fallback_greeting_and_pickup() (+14 more)
+Cohesion: 0.19
+Nodes (12): float, object, Parseo/validación del NLU y clasificador determinista de degradación., test_fallback_greeting_and_pickup(), test_fallback_yes_no_and_repeat(), test_parse_defends_against_garbage(), test_parse_valid_payload(), _clamp() (+4 more)
 
 ### Community 83 - "Community 83"
-Cohesion: 0.10
-Nodes (17): core/config.py — Configuración centralizada desde .env con pydantic-settings., str, Path, str, Cliente HTTP para crear solicitudes de taxi en el backend Laravel.  Mantiene e, Cliente ESL mínimo para FreeSWITCH — uuid_broadcast / uuid_kill., ffmpeg_executable(), log_ffmpeg_diagnostics() (+9 more)
+Cohesion: 0.36
+Nodes (5): Path, str, Grabación de llamada completa del lado servidor.  V1 dependía de `record_sessi, recording_path(), sanitize_recording_id()
 
 ### Community 84 - "Community 84"
-Cohesion: 0.10
-Nodes (27): _build_business_list(), clear_session_history(), _format_distance(), generate_response(), _get_variations(), _load_templates(), float, int (+19 more)
+Cohesion: 0.16
+Nodes (18): _build_business_list(), clear_session_history(), _format_distance(), generate_response(), _get_variations(), _load_templates(), float, int (+10 more)
 
 ### Community 85 - "Community 85"
 Cohesion: 0.12
 Nodes (15): Archivos creados, Backend Laravel — checklist, Concurrencia (40–60 llamadas), Dialplan mínimo (ejemplo), Fase 1 — Validar backend sin Twilio, Fase 2 — Apagar FreeSWITCH viejo (Twilio), Fase 3 — FreeSWITCH nuevo (sin Twilio), Fase 4 — Prueba de llamada real (+7 more)
 
 ### Community 86 - "Community 86"
-Cohesion: 0.17
-Nodes (25): Analysis, bool, ConversationState, int, PresentedItem, str, _by_partial_name(), _by_position() (+17 more)
+Cohesion: 0.16
+Nodes (28): Analysis, bool, ConversationState, int, PresentedItem, str, _by_partial_name(), _by_position() (+20 more)
 
 ### Community 87 - "Community 87"
 Cohesion: 0.10
 Nodes (19): int, Timeout total de <Gather> en segundos., Timeout total de <Gather> en segundos., Timeout total de <Gather> en segundos., Repara direcciones callejeras mangled por STT.     'carrera 4 a eb 1728' → 'car, Repara direcciones callejeras mangled por STT.     'carrera 4 a eb 1728' → 'car, Repara direcciones callejeras mangled por STT.     'carrera 4 a eb 1728' → 'car, Timeout total de <Gather> en segundos. (+11 more)
 
 ### Community 88 - "Community 88"
-Cohesion: 0.04
-Nodes (59): _admin_destination(), _business_named_by_one_word(), detect_intent(), _extract_city(), _extract_date(), _extract_service_name(), _extract_time(), _is_admin() (+51 more)
+Cohesion: 0.08
+Nodes (38): _admin_destination(), _business_named_by_one_word(), detect_intent(), _extract_city(), _extract_time(), _is_admin(), _normalize(), str (+30 more)
 
 ### Community 89 - "Community 89"
 Cohesion: 0.09
 Nodes (39): bool, date, int, str, afirma_firme(), cancela(), _extraer(), _falta() (+31 more)
 
 ### Community 90 - "Community 90"
-Cohesion: 0.25
-Nodes (9): bool, float, int, str, StreamReader, FreeSwitchESLClient, Detiene la reproducción en curso en el canal (comando core, sin         depende, Conexión corta por comando (sin suscripción de eventos). (+1 more)
+Cohesion: 0.09
+Nodes (36): FreeSwitchESLClient, bool, int, Path, str, bool, float, int (+28 more)
 
 ### Community 91 - "Community 91"
-Cohesion: 0.05
-Nodes (37): backend_capturado(), _fake_client_factory(), _fake_http_get(), _FakeResponse, tests/test_whatsapp_location.py — La ubicación de WhatsApp debe llegar exacta., Google y OSM reportan barrios equivocados en Popayán (en Valle del     Ortigal, Dirección escrita que Google no ubica con precisión de predio: el texto     lle, Sustituye la llamada HTTP del reverse geocoding por una respuesta fija. (+29 more)
+Cohesion: 0.06
+Nodes (28): backend_capturado(), _fake_client_factory(), _fake_http_get(), tests/test_whatsapp_location.py — La ubicación de WhatsApp debe llegar exacta., Google y OSM reportan barrios equivocados en Popayán (en Valle del     Ortigal, Dirección escrita que Google no ubica con precisión de predio: el texto     lle, Sustituye la llamada HTTP del reverse geocoding por una respuesta fija., El barrio sale de address_components del punto, no de un catálogo. (+20 more)
 
 ### Community 92 - "Community 92"
-Cohesion: 0.07
-Nodes (28): _handle_fly_to_business(), _handle_ui_action(), _known_businesses(), post_execution_interceptor(), _present_businesses(), Deja una lista de negocios lista para pintarse Y disponible como contexto., Deja una lista de negocios lista para pintarse Y disponible como contexto., Deja una lista de negocios lista para pintarse Y disponible como contexto. (+20 more)
+Cohesion: 0.05
+Nodes (38): _center_on_city(), _centroid(), _handle_fly_to_business(), _handle_ui_action(), _known_businesses(), El punto donde encuadrar el mapa para que se vean todos., Deja el turno listo para que la pantalla haga lo que la respuesta anuncia., El punto donde encuadrar el mapa para que se vean todos. (+30 more)
 
 ### Community 93 - "Community 93"
 Cohesion: 0.04
-Nodes (86): _build_local_match_index(), looks_like_place(), Búsqueda local en el catálogo de barrios/landmarks de Popayán     (popayan_geod, Búsqueda local en el catálogo de barrios/landmarks de Popayán     (popayan_geod, Búsqueda local en el catálogo de barrios/landmarks de Popayán     (popayan_geod, Valida que `text` parezca una ubicación real en Popayán, para descartar     ext, Valida que `text` parezca una ubicación real en Popayán, para descartar     ext, Valida que `text` parezca una ubicación real en Popayán, para descartar     ext (+78 more)
+Nodes (72): _extract_partial_location(), infer_intent(), core/conversation_repair.py — Motor de reparación conversacional inteligente par, Infiere la intención del usuario con scores de probabilidad.          Retorna:, Extrae cualquier fragmento que parezca un lugar (aún si el texto es incompleto)., Extrae cualquier fragmento que parezca un lugar (aún si el texto es incompleto)., _aggressive_normalize(), _best_catalog_snap() (+64 more)
 
 ### Community 94 - "Community 94"
 Cohesion: 0.06
 Nodes (35): 0. Hard scope boundary (what is and is not touched), 10. Pruebas (complete battery), 11. Riesgos y mitigaciones, 12. Estrategia de migración / plan de implementación (phased, verifiable, reversible), 13.1 Second-iteration review (mandatory decisions integrated), 13. Autorrevisión (review log), 14. Definition of done (this phase), 15. Implementation reconciliations (objective contradictions found) (+27 more)
 
 ### Community 95 - "Community 95"
-Cohesion: 0.11
-Nodes (25): _CursorFalso, tests/test_agenda_coherente.py — La agenda dice lo mismo en todos los turnos., Hay filas en la agenda sin `horaFinal`. Suponer que duran cero dejaba pasar, Con dos horas de duración, las 08:00 ya no caben antes de la cita de las 9., Una agenda de mentira, para medir la regla sin tocar la base., Una cita que acaba a las 10:00 deja las 10:00 libres. Es media hora de agenda., test_el_dia_se_traduce_siempre_igual(), test_el_solape_se_reconoce() (+17 more)
+Cohesion: 0.08
+Nodes (34): _CursorFalso, tests/test_agenda_coherente.py — La agenda dice lo mismo en todos los turnos., Hay filas en la agenda sin `horaFinal`. Suponer que duran cero dejaba pasar, Con dos horas de duración, las 08:00 ya no caben antes de la cita de las 9., Una agenda de mentira, para medir la regla sin tocar la base., Una cita que acaba a las 10:00 deja las 10:00 libres. Es media hora de agenda., test_el_dia_se_traduce_siempre_igual(), test_el_solape_se_reconoce() (+26 more)
 
 ### Community 96 - "Community 96"
 Cohesion: 0.06
@@ -795,20 +829,20 @@ Cohesion: 0.10
 Nodes (24): bytes, float, object, str, STTEvent, _new_stt(), Parseo de eventos OpenAI Realtime, codificación g711 μ-law y prompt de sesgo., test_build_prompt_biases_popayan_names() (+16 more)
 
 ### Community 100 - "Community 100"
-Cohesion: 0.29
-Nodes (7): _is_awaiting_service_selection(), Retorna True si el último mensaje del asistente presentó una lista de servicios., Retorna True si el último mensaje del asistente presentó una lista de servicios., Retorna True si el último mensaje del asistente presentó una lista de servicios., Retorna True si el último mensaje del asistente presentó una lista de servicios., Retorna True si el último mensaje del asistente presentó una lista de servicios., Retorna True si el último mensaje del asistente presentó una lista de servicios.
+Cohesion: 0.16
+Nodes (48): _abrir(), _aclarar(), _cambiar_estado(), _con_fe(), _consultas(), _dato_esperado(), _describir(), _desvincular() (+40 more)
 
 ### Community 101 - "Community 101"
-Cohesion: 0.50
-Nodes (4): _inject_ids_into_titles(), Inyecta el ancla [ID: X] en el título para el siguiente turno., Inyecta el ancla [ID: X] en el título para el siguiente turno., Inyecta el ancla [ID: X] en el título para el siguiente turno.
+Cohesion: 0.14
+Nodes (12): _inject_ids_into_titles(), Recupera la lista de negocios mencionados en el historial.     Busca tanto en r, Recupera la lista de negocios mencionados en el historial.     Busca tanto en r, Recupera la lista de negocios mencionados en el historial.     Busca tanto en r, Busca en el historial menciones de servicios, profesionales o negocios en contex, Busca en el historial menciones de servicios, profesionales o negocios en contex, Busca en el historial menciones de servicios, profesionales o negocios en contex, Inyecta el ancla [ID: X] en el título para el siguiente turno. (+4 more)
 
 ### Community 102 - "Community 102"
 Cohesion: 0.08
 Nodes (22): FarEndReference, Referencia far-end — el audio que Lyra reprodujo, alineado en el tiempo.  Para, `length` muestras de referencia alineadas con la trama capturada.          `la, Muestras que la línea de tiempo lleva de adelanto sobre lo publicado., Ventana de referencia candidata para una trama capturada en `at_time`., Ventana deslizante del audio reproducido, indexada por tiempo monotónico., True mientras haya playback vigente publicado (hay eco posible)., Marca el inicio de un playback: ancla la línea de tiempo en `at_time`. (+14 more)
 
 ### Community 103 - "Community 103"
-Cohesion: 0.14
-Nodes (24): HybridEndpointer, bool, float, object, str, _ep(), _final(), _interim() (+16 more)
+Cohesion: 0.12
+Nodes (23): HybridEndpointer, bool, float, object, str, _ep(), _final(), _interim() (+15 more)
 
 ### Community 104 - "Community 104"
 Cohesion: 0.18
@@ -823,16 +857,16 @@ Cohesion: 0.08
 Nodes (24): bool, int, str, _card_value(), find_scope(), core/semantic/refinement.py — "De esos cuatro, ¿cuál tiene pescado?"  Una peti, (span, count, noun) del primer alcance sobre lo mostrado, o None., Los requisitos que siguen a "que tenga / ofrezca / con / sin", ya limpios. (+16 more)
 
 ### Community 107 - "Community 107"
-Cohesion: 0.09
-Nodes (23): _handle_get_business_professionals(), _handle_get_professional_info(), _is_business_owner(), Equipo que atiende en un negocio.      Además de responder, deja la lista regi, Equipo que atiende en un negocio.      Además de responder, deja la lista regi, Equipo que atiende en un negocio.      Además de responder, deja la lista regi, ¿Quien escribe administra un negocio, o lo está buscando?, ¿Quien escribe administra un negocio, o lo está buscando? (+15 more)
+Cohesion: 0.06
+Nodes (31): _handle_get_business_availability(), _handle_get_business_professionals(), Equipo que atiende en un negocio.      Además de responder, deja la lista regi, Equipo que atiende en un negocio.      Además de responder, deja la lista regi, Equipo que atiende en un negocio.      Además de responder, deja la lista regi, Equipo que atiende en un negocio.      Además de responder, deja la lista regi, Equipo que atiende en un negocio.      Además de responder, deja la lista regi, Equipo que atiende en un negocio.      Además de responder, deja la lista regi (+23 more)
 
 ### Community 108 - "Community 108"
-Cohesion: 0.11
-Nodes (24): bool, str, str, _like(), core/semantic/self_reference.py — Cuando el usuario se refiere al asistente o a, El mensaje sin las menciones al asistente o a la plataforma (la petición queda i, El mensaje sin las menciones al asistente o a la plataforma (la petición queda i, strip_self_reference() (+16 more)
+Cohesion: 0.14
+Nodes (19): str, _apply_correction(), clean_utterance(), _collapse_repeats(), prepare_for_understanding(), core/semantic/utterance.py — Del mensaje tal como llega a la petición que expres, lyra lyra lyra' → 'lyra'; 'barbería vip barbería vip' → 'barbería vip'., lyra lyra lyra' → 'lyra'; 'barbería vip barbería vip' → 'barbería vip'. (+11 more)
 
 ### Community 109 - "Community 109"
-Cohesion: 0.15
-Nodes (20): get_chat_service(), get_db(), get_llm(), get_settings(), get_tool_registries(), get_twilio_service(), get_whatsapp_service(), ChatService (+12 more)
+Cohesion: 0.09
+Nodes (36): parse_co_address(), ParsedAddress, Split preprocessed text into raw (kind-hint, value) pairs., _tokenize(), _oi_geo(), _oi_imports(), _oi_nlu(), _OIFakeGeocoder (+28 more)
 
 ### Community 110 - "Community 110"
 Cohesion: 0.50
@@ -840,15 +874,15 @@ Nodes (3): bool, True si el proveedor rechazó por saldo o cupo, no por un fallo
 
 ### Community 111 - "Community 111"
 Cohesion: 0.04
-Nodes (56): gcc_phat(), hann_sqrt_window(), Núcleo DSP compartido — STFT con estado, alineación temporal y suavizados.  Va, Retardo de `capture` respecto a `reference` por GCC-PHAT.      GCC-PHAT (Gener, Suavizado exponencial entre tramas (alpha = peso del pasado)., Ventana raíz de Hann periódica: análisis y síntesis idénticas en WOLA., Ventana Vorbis (Princen-Bradley): w²[n] + w²[n+N/2] = 1.      Es la ventana co, Analiza/reconstruye un flujo continuo por STFT, con memoria entre bloques. (+48 more)
+Nodes (55): gcc_phat(), hann_sqrt_window(), Núcleo DSP compartido — STFT con estado, alineación temporal y suavizados.  Va, Retardo de `capture` respecto a `reference` por GCC-PHAT.      GCC-PHAT (Gener, Suavizado exponencial entre tramas (alpha = peso del pasado)., Ventana raíz de Hann periódica: análisis y síntesis idénticas en WOLA., Ventana Vorbis (Princen-Bradley): w²[n] + w²[n+N/2] = 1.      Es la ventana co, Analiza/reconstruye un flujo continuo por STFT, con memoria entre bloques. (+47 more)
 
 ### Community 112 - "Community 112"
-Cohesion: 0.22
-Nodes (9): _google_get_candidates(), _google_places_search(), Convierte la dirección normalizada interna al formato que Google Geocoding, Retorna todos los resultados de Google dentro del bbox de Popayán.     Toma res, Convierte la dirección normalizada interna al formato que Google Geocoding, Retorna todos los resultados de Google dentro del bbox de Popayán.     Toma res, Fallback a Google Places Text Search cuando Geocoding devuelve GEOMETRIC_CENTER., Fallback a Google Places Text Search cuando Geocoding devuelve GEOMETRIC_CENTER. (+1 more)
+Cohesion: 0.11
+Nodes (20): normalize_address(), Estandariza nomenclatura (Calle → Cl, etc.), Estandariza nomenclatura (Calle → Cl, etc.), Render en palabras completas (`Carrera 5 #12-34`) para la ruta legacy de     Wh, test_normalize_address_full_word_render(), test_normalize_address_nonstreet_identity(), cancelar_servicio(), CancelarServicioTool (+12 more)
 
 ### Community 113 - "Community 113"
-Cohesion: 0.09
-Nodes (37): _build_alias_index(), _ensure_index(), _estimate_coords_from_street(), _find_similar_places(), fuzzy_search(), geocode_local(), get_stats(), _normalize_address_advanced() (+29 more)
+Cohesion: 0.06
+Nodes (53): haversine(), Distancia en km entre dos coordenadas GPS (fórmula de Haversine).      Consoli, _build_alias_index(), _ensure_index(), _estimate_coords_from_street(), _find_similar_places(), fuzzy_search(), geocode_local() (+45 more)
 
 ### Community 114 - "Community 114"
 Cohesion: 0.20
@@ -859,8 +893,8 @@ Cohesion: 0.11
 Nodes (27): available_cpus(), clear_sessions(), default_worker_threads(), get_audio_executor(), get_session(), max_concurrent_calls(), prewarm(), prewarm_async() (+19 more)
 
 ### Community 116 - "Community 116"
-Cohesion: 0.08
-Nodes (29): classify(), content_issues(), evaluate(), install_stubs(), main(), str, scripts/eval_nlu.py — Evaluación offline de la comprensión de Lyra (NexiService, Defectos de presentación en una respuesta de SchoolSena. (+21 more)
+Cohesion: 0.11
+Nodes (22): content_issues(), evaluate(), install_stubs(), main(), str, scripts/eval_nlu.py — Evaluación offline de la comprensión de Lyra (NexiService, Defectos de presentación en una respuesta de SchoolSena., Sustituye las herramientas con efectos; devuelve cómo deshacerlo. (+14 more)
 
 ### Community 117 - "Community 117"
 Cohesion: 0.13
@@ -871,12 +905,12 @@ Cohesion: 0.15
 Nodes (19): InterruptionClassifier, bool, bytes, str, _feed_speech(), _loud_frame(), bytes, int (+11 more)
 
 ### Community 119 - "Community 119"
-Cohesion: 0.05
-Nodes (65): _is_generic_query(), _normalize(), _normalize_time(), orchestrator/interceptors/helpers.py ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ Uti, Recupera la lista de negocios del último resultado de herramienta en el historia, Recupera la categoría y ciudad de la última búsqueda de negocios., Reconstruye el contexto completo de una reserva en curso desde el historial., Normaliza una cadena de hora a formato HH:MM. (+57 more)
+Cohesion: 0.04
+Nodes (59): Recupera la lista de negocios del último resultado de herramienta en el historia, Recupera la categoría y ciudad de la última búsqueda de negocios., _recover_last_businesses_from_history(), _recover_last_search_args_from_history(), _assert_data_from_db(), _distance_phrase(), _extract_confirmed_name_from_assistant(), _handle_care_search() (+51 more)
 
 ### Community 120 - "Community 120"
-Cohesion: 0.23
-Nodes (19): build_system_prompt(), _extract_anchored_ids(), _is_followup_reference(), _is_new_request(), _is_trivial_input(), _normalize_text(), _project_system_content(), bool (+11 more)
+Cohesion: 0.21
+Nodes (20): build_system_prompt(), _extract_anchored_ids(), _is_followup_reference(), _is_new_request(), _is_trivial_input(), load_project_config(), _normalize_text(), _project_system_content() (+12 more)
 
 ### Community 121 - "Community 121"
 Cohesion: 0.50
@@ -887,20 +921,20 @@ Cohesion: 0.25
 Nodes (14): _camel(), _date(), _identifier(), _money(), _plain_int(), int, Match, str (+6 more)
 
 ### Community 123 - "Community 123"
-Cohesion: 0.04
-Nodes (73): ChatResponse, get_conversation_message_count(), get_or_create_conversation(), get_or_create_user(), next_turn(), int, str, Update last_message_at for a conversation. (+65 more)
+Cohesion: 0.06
+Nodes (53): get_connection(), str, core/database.py — Pool de conexiones MySQL con PyMySQL.  Provee get_connectio, Yields a PyMySQL connection. Closes it on exit.     Allows specifying a differe, Execute a .sql file against the database., run_migration(), get_conversation_history(), get_conversation_message_count() (+45 more)
 
 ### Community 124 - "Community 124"
 Cohesion: 0.50
 Nodes (4): El defecto original: la frase entera terminando en un LIKE., El defecto original: la frase entera terminando en un LIKE., El defecto original: la frase entera terminando en un LIKE., test_consulta_conversacional_nunca_se_convierte_en_query_literal()
 
 ### Community 125 - "Community 125"
-Cohesion: 0.17
-Nodes (17): ChatRequest, api(), check(), Conv, main(), scripts/e2e_school_permisos.py — Permisos efectivos de School de punta a punta (, fixtures(), limpiar() (+9 more)
+Cohesion: 0.12
+Nodes (22): check(), Conv, main(), scripts/e2e_school_continuidad.py — Continuidad conversacional en School (servic, sql(), url(), api(), check() (+14 more)
 
 ### Community 126 - "Community 126"
-Cohesion: 0.04
-Nodes (65): bool, float, GroundedConcept, Grounding, int, str, GroundedConcept, str (+57 more)
+Cohesion: 0.06
+Nodes (49): bool, float, GroundedConcept, Grounding, int, str, Concept, _fetch_concepts() (+41 more)
 
 ### Community 127 - "Community 127"
 Cohesion: 0.50
@@ -911,8 +945,8 @@ Cohesion: 0.10
 Nodes (22): bool, str, is_function_word(), names_nothing_concrete(), core/semantic/lexicon.py — Inventario de CLASES CERRADAS del español.  Esto no, Congela un conjunto de formas ya normalizadas., True si la palabra es andamiaje gramatical y no contenido.      La comparación, True si la palabra es andamiaje gramatical y no contenido.      La comparación (+14 more)
 
 ### Community 129 - "Community 129"
-Cohesion: 0.19
-Nodes (15): _aplicar(), _go(), _memoria(), tests/test_fase7_formularios.py — Constructor conversacional de formularios y ví, test_cambio_de_tipo_pide_opciones_y_no_se_puede_guardar_sin_ellas(), test_deshacer_y_eliminar_la_ultima(), test_insertar_despues_de_una_posicion_y_cambiar_a_numero(), test_obligatorias_menos_una_y_ordinales_sobre_la_version_vigente() (+7 more)
+Cohesion: 0.15
+Nodes (16): _aplicar(), _go(), _memoria(), tests/test_fase7_formularios.py — Constructor conversacional de formularios y ví, test_cambio_de_tipo_pide_opciones_y_no_se_puede_guardar_sin_ellas(), test_deshacer_y_eliminar_la_ultima(), test_insertar_despues_de_una_posicion_y_cambiar_a_numero(), test_obligatorias_menos_una_y_ordinales_sobre_la_version_vigente() (+8 more)
 
 ### Community 130 - "Community 130"
 Cohesion: 0.14
@@ -947,16 +981,16 @@ Cohesion: 0.33
 Nodes (6): final_data viaja a la base entre turnos: debe ir y volver intacto., final_data viaja a la base entre turnos: debe ir y volver intacto., final_data viaja a la base entre turnos: debe ir y volver intacto., final_data viaja a la base entre turnos: debe ir y volver intacto., final_data viaja a la base entre turnos: debe ir y volver intacto., test_el_estado_se_serializa_y_se_recupera()
 
 ### Community 138 - "Community 138"
-Cohesion: 0.14
-Nodes (25): apply_cruce_correction(), apply_placa_correction(), correct_address(), extract_cruce_correction(), extract_placa_correction(), looks_like_street(), bool, str (+17 more)
+Cohesion: 0.15
+Nodes (24): apply_cruce_correction(), apply_placa_correction(), correct_address(), extract_cruce_correction(), extract_placa_correction(), looks_like_street(), bool, str (+16 more)
 
 ### Community 139 - "Community 139"
 Cohesion: 0.11
 Nodes (25): begin_turn(), check_budget(), current_turn(), end_turn(), estimate_cost(), LLMBudgetExceeded, LLMCall, note_gate() (+17 more)
 
 ### Community 140 - "Community 140"
-Cohesion: 0.08
-Nodes (49): Any, bytes, float, ConversationMemory, AddressState, RepairKind, ResolutionStatus, Decision (+41 more)
+Cohesion: 0.10
+Nodes (46): ConversationMemory, AddressState, RepairKind, TokenKind, ConversationMemory, Memoria de la conversación actual.     Registra ubicaciones mencionadas, hipóte, ResolutionStatus, Decision (+38 more)
 
 ### Community 141 - "Community 141"
 Cohesion: 0.67
@@ -983,32 +1017,32 @@ Cohesion: 0.10
 Nodes (20): _mock_reverse(), Fija la vía del geocoder y el barrio de la capa de la Alcaldía., La dirección del pin manda sobre la que arme el geocoder., Ubicación actual compartida (sin name/address de Meta) → dirección real., Lo que pidieron los conductores: dirección + barrio del punto., La vía la manda el pin; el barrio, la capa de la Alcaldía., Caso reportado: el pin dice 'Ciudad Jardín' pero es una ubicación     compartid, Un POI compartido también viaja como dirección, no como nombre. (+12 more)
 
 ### Community 147 - "Community 147"
-Cohesion: 0.12
-Nodes (16): BaseSettings, str, Credencial para llamadas de chat al LLM.          OpenRouter y OpenAI usan sis, Base URL del endpoint LLM segun proveedor., Resolve model path relative to project root., Base URL del endpoint LLM segun proveedor., Resolve model path relative to project root., Credencial OpenAI real para STT de voz (Realtime transcription).          Open (+8 more)
+Cohesion: 0.09
+Nodes (20): BaseSettings, str, Credencial para llamadas de chat al LLM.          OpenRouter y OpenAI usan sis, Base URL del endpoint LLM segun proveedor., Resolve model path relative to project root., Base URL del endpoint LLM segun proveedor., Resolve model path relative to project root., Credencial OpenAI real para STT de voz (Realtime transcription).          Open (+12 more)
 
 ### Community 148 - "Community 148"
 Cohesion: 0.04
-Nodes (64): get_booking_state(), is_authenticated(), _offer_pending_reservation(), Ya hay sesión: se retoma la reserva que esperaba.      Si el usuario la había, ¿Hay una sesión real detrás de este mensaje?, ¿Hay una sesión real detrás de este mensaje?, ¿Hay una sesión real detrás de este mensaje?      Sólo cuenta la identidad ver, Guarda una reserva ya acordada que sólo espera a que el usuario entre.      Se (+56 more)
+Nodes (68): _booking_args_from_pending(), get_booking_state(), is_authenticated(), _live_pending_reservation(), _offer_pending_reservation(), Ya hay sesión: se retoma la reserva que esperaba.      Si el usuario la había, ¿Hay una sesión real detrás de este mensaje?, ¿Hay una sesión real detrás de este mensaje? (+60 more)
 
 ### Community 149 - "Community 149"
-Cohesion: 0.04
-Nodes (73): test_las_palabras_vacias_no_cuentan_como_contenido(), test_el_resumen_omite_lo_que_aun_no_se_sabe(), test_las_enumeraciones_llevan_y_al_final(), _clean_search_query(), confirm_appointment(), _day_label(), directory_overview(), fly_to_business() (+65 more)
+Cohesion: 0.03
+Nodes (113): test_las_enumeraciones_llevan_y_al_final(), _clean_search_query(), confirm_appointment(), _day_label(), fly_to_business(), _format_slot(), get_business_availability(), get_business_mission_vision() (+105 more)
 
 ### Community 150 - "Community 150"
 Cohesion: 0.22
 Nodes (9): test_ids_invalidos_no_llegan_al_backend(), get_entregas(), get_estudiantes_ficha(), Aprendices de una ficha, por su CÓDIGO (el número que la gente conoce).      S, Gets submission status for a specific activity., Gets submission status for a specific activity., Gets the number of students in a training group (ficha)., Gets the number of students in a training group (ficha). (+1 more)
 
 ### Community 151 - "Community 151"
-Cohesion: 0.10
-Nodes (29): build_narration(), _businesses(), _norm(), str, core/narration.py — Lo que Lyra dice, en segmentos que la interfaz puede seguir., Segmentos hablados de `reply`, cada uno con el negocio que nombra (si alguno)., str, Versión hablada de una respuesta escrita (los datos y lo escrito no cambian). (+21 more)
+Cohesion: 0.16
+Nodes (19): build_narration(), _businesses(), _norm(), str, core/narration.py — Lo que Lyra dice, en segmentos que la interfaz puede seguir., Segmentos hablados de `reply`, cada uno con el negocio que nombra (si alguno)., Versión hablada de una respuesta escrita (los datos y lo escrito no cambian)., to_speech() (+11 more)
 
 ### Community 152 - "Community 152"
 Cohesion: 0.09
 Nodes (28): _api_get(), get_contratos_vencimiento(), get_evento(), get_eventos(), get_fichas_activas(), get_formulario(), get_formularios(), get_multimedia() (+20 more)
 
 ### Community 153 - "Community 153"
-Cohesion: 0.13
-Nodes (22): navigation_reply(), Descarta entradas mal formadas o rutas que no sean internas., Resuelve un pedido de navegación de punta a punta, sin modelo.      Devuelve e, Resuelve un pedido de navegación de punta a punta, sin modelo.      Devuelve e, sanitize_catalog(), _biz(), _intent(), tests/test_chatbot_integration.py — Correcciones de la auditoría de chatbots (20 (+14 more)
+Cohesion: 0.09
+Nodes (27): _broadened_word(), Palabra honesta para el resultado cuando el rubro es más amplio que lo pedido., Palabra honesta para el resultado cuando el rubro es más amplio que lo pedido., Palabra honesta para el resultado cuando el rubro es más amplio que lo pedido., Palabra honesta para el resultado cuando el rubro es más amplio que lo pedido., Palabra honesta para el resultado cuando el rubro es más amplio que lo pedido., _has(), Alguna palabra clave aparece al INICIO de una palabra del texto.      La búsqu (+19 more)
 
 ### Community 154 - "Community 154"
 Cohesion: 0.20
@@ -1031,8 +1065,8 @@ Cohesion: 0.08
 Nodes (23): 1. Closed candidate universe, 2. Immutable normalized address, 3. Role of the user response, 4. No query contamination, 5. Fail-safe behavior, 6. Landmark-based disambiguation, 7. Selection priority, 8. Precision over recall (+15 more)
 
 ### Community 159 - "Community 159"
-Cohesion: 0.15
-Nodes (18): _match_user_to_candidate(), _mem_get(), _mem_set(), _nominatim_get_candidates(), _nominatim_request(), _pick_best(), GeoCandidate, Intenta mapear la respuesta del usuario a uno de los candidatos conocidos. (+10 more)
+Cohesion: 0.14
+Nodes (28): GeoCandidate, Solo ROOFTOP y RANGE_INTERPOLATED dentro del área urbana se auto-aceptan., _db_set(), _extract_neighborhood_google(), _google_get_candidates(), _google_place_details(), _google_places_search(), _mem_get() (+20 more)
 
 ### Community 160 - "Community 160"
 Cohesion: 0.16
@@ -1047,8 +1081,8 @@ Cohesion: 0.14
 Nodes (21): int, Match, str, Normalización texto→habla y segmentación por oraciones., test_address_with_suffix_letters(), test_numbers_basic(), test_plain_text_untouched(), test_split_sentences_merges_short() (+13 more)
 
 ### Community 163 - "Community 163"
-Cohesion: 0.13
-Nodes (27): barrio_por_manzana(), _cache(), celdas_de_anillo(), construir_grilla(), cubrir_vecindad_inequivoca(), descargar_manzanas(), descargar_predios(), empacar() (+19 more)
+Cohesion: 0.16
+Nodes (21): barrio_por_manzana(), _cache(), construir_grilla(), cubrir_vecindad_inequivoca(), descargar_manzanas(), descargar_predios(), empacar(), main() (+13 more)
 
 ### Community 164 - "Community 164"
 Cohesion: 0.12
@@ -1079,24 +1113,24 @@ Cohesion: 0.19
 Nodes (15): _extract_city_from_google(), _format_google_results(), forward_geocode(), float, str, services/geo.py — Servicio de geocodificación centralizado para Lyra AI.  Cons, Geocodifica una dirección o lugar a coordenadas.     Intenta Google Maps primer, Resuelve nombre de ciudad a coordenadas, usando:     1. Registro local de ciuda (+7 more)
 
 ### Community 171 - "Community 171"
-Cohesion: 0.33
-Nodes (9): capa_en_el_punto(), main(), predios_cercanos(), _punto(), float, int, str, Qué tiene la Alcaldía exactamente bajo esas coordenadas. (+1 more)
+Cohesion: 0.17
+Nodes (17): barrio_de_coordenadas(), _cargar(), _clave(), float, int, core/barrio_popayan.py — Barrio EXACTO de unas coordenadas en Popayán.  Por qu, Carga la grilla una sola vez. Sin datos, el módulo queda inerte., Barrio que CONTIENE al punto, o None si la capa oficial no lo cubre.      'Val (+9 more)
 
 ### Community 172 - "Community 172"
-Cohesion: 0.15
-Nodes (22): _barrio_from_query(), _build_barrio_label_index(), _extract_neighborhood_google(), _google_autocomplete(), _google_autocomplete_candidates(), _google_place_details(), _pred_barrio(), str (+14 more)
+Cohesion: 0.19
+Nodes (13): _barrio_from_query(), _build_barrio_label_index(), _google_autocomplete(), _google_autocomplete_candidates(), _pred_barrio(), str, Detecta un barrio conocido nombrado explícitamente en la consulta.      Usado, Extrae el barrio del secondary_text de una predicción de Autocomplete. (+5 more)
 
 ### Community 173 - "Community 173"
 Cohesion: 0.11
 Nodes (18): 1. Flow diagram (raw transcript → Google), 2. Transformation inventory (in call order), 3. Degradation points (each cited; the two prod cases traced), 3a. Prod Case 1 — `raw "Carrera 52, calle número 3C6"` → `query "Cra. 52 calle # 3c6"`, 3b. Prod Case 2 — `"Calle 5 carrera 17 28"`, 3c. Full enumeration of degradation points, 4. Caller inventory (contracts a wrapper must preserve), 5. Side effects & state (+10 more)
 
 ### Community 174 - "Community 174"
-Cohesion: 0.13
-Nodes (32): allowed_tools(), _denied(), _entity_type(), _execute(), _first_name(), _get_roles(), post_execution_interceptor(), pre_llm_interceptor() (+24 more)
+Cohesion: 0.15
+Nodes (29): _denied(), _entity_type(), _execute(), _first_name(), _get_roles(), post_execution_interceptor(), pre_llm_interceptor(), Obtiene el horario del instructor y deduplica por código de ficha,     mostrand (+21 more)
 
 ### Community 175 - "Community 175"
-Cohesion: 0.17
-Nodes (12): bytes, float, str, _make_store(), Almacén de audio compartido para playback vía ESL uuid_broadcast., test_prune_removes_oldest_beyond_max(), test_save_pcm_unique_id_per_call(), test_save_pcm_writes_valid_wav() (+4 more)
+Cohesion: 0.16
+Nodes (13): bytes, float, str, _make_store(), Almacén de audio compartido para playback vía ESL uuid_broadcast., test_prune_removes_oldest_beyond_max(), test_save_pcm_unique_id_per_call(), test_save_pcm_writes_valid_wav() (+5 more)
 
 ### Community 176 - "Community 176"
 Cohesion: 0.12
@@ -1115,12 +1149,12 @@ Cohesion: 0.13
 Nodes (14): 0. Principio rector, extraído de PersonaPlex sin copiarlo, 1. Frontera de reutilización (del Agente 7, verificada, sin cambios), 2. Arquitectura V2 — componentes, 3.1 Transporte (reemplaza `lyra_call.lua` + `audio_turn`), 3.2 STT streaming (reemplaza `stt_service.py`), 3.3 NLU / extracción de entidades — responde directamente al ejemplo del usuario, 3.4 Turn Orchestrator (reemplaza el control-loop de `voice_call_engine.py`, preserva sus estados de negocio), 3.5 TTS streaming (reemplaza `tts_service.py`) (+6 more)
 
 ### Community 180 - "Community 180"
-Cohesion: 0.15
-Nodes (19): Any, bool, str, Any, str, es_numero_troncal_o_empresa(), limpiar_numero(), Utilidades de normalización de teléfono — agnósticas al canal. (+11 more)
+Cohesion: 0.30
+Nodes (10): Any, str, Transporte mod_audio_stream: protocolo e identidad (solo captura)., test_resolve_identity_from_query(), test_resolve_identity_from_start_metadata(), test_resolve_identity_headers_fallback(), call_uuid desde query string, headers o metadata JSON del protocolo., Número del llamante desde query string, headers o metadata JSON. (+2 more)
 
 ### Community 181 - "Community 181"
-Cohesion: 0.12
-Nodes (16): Any, AsyncClient, bool, float, str, bool, str, Geocodifica origen/destino y crea el servicio en Laravel.         Usado por tes (+8 more)
+Cohesion: 0.22
+Nodes (10): Any, AsyncClient, bool, float, str, Geocodifica origen/destino y crea el servicio en Laravel.         Usado por tes, Geocodifica origen/destino y crea el servicio en Laravel.         Usado por tes, Geocodifica origen/destino y crea el servicio en Laravel.         Usado por tes (+2 more)
 
 ### Community 182 - "Community 182"
 Cohesion: 0.23
@@ -1131,12 +1165,12 @@ Cohesion: 0.13
 Nodes (14): 1. Punto de partida y motivación, 2. Paso 1 — Canal navegador: `whisper-1` → `gpt-4o-mini-transcribe`, 3. Paso 2 — Línea telefónica: Deepgram → OpenAI Realtime transcription, 4. Paso 3 — Optimización del reconecto fantasma, 5. Verificación, 6. Qué se logró, 7. Pendiente / notas, 8. Referencias (+6 more)
 
 ### Community 184 - "Community 184"
-Cohesion: 0.25
-Nodes (13): _barrio_by_proximity(), _is_known_place(), True si la consulta nombra un lugar conocido (POI) y no una dirección de vía., Barrio oficial geográficamente más cercano a unas coordenadas ya resueltas., Factory de GeoResolution RESOLVED que corrige la etiqueta de barrio.      Dos, _resolved(), _cand(), Etiqueta de barrio en lugares conocidos (POI) — consistencia geográfica.  Un l (+5 more)
+Cohesion: 0.24
+Nodes (11): _barrio_by_proximity(), _is_known_place(), True si la consulta nombra un lugar conocido (POI) y no una dirección de vía., Barrio oficial geográficamente más cercano a unas coordenadas ya resueltas., _cand(), Etiqueta de barrio en lugares conocidos (POI) — consistencia geográfica.  Un l, test_barrio_by_proximity_none_on_missing_coords(), test_is_known_place_detection() (+3 more)
 
 ### Community 185 - "Community 185"
-Cohesion: 0.07
-Nodes (29): _center_on_city(), _centroid(), _map_payload(), Lo mínimo que el mapa necesita para pintar un resultado sin volver a pedirlo., El punto donde encuadrar el mapa para que se vean todos., Deja el turno listo para que la pantalla haga lo que la respuesta anuncia., Lo mínimo que el mapa necesita para pintar un resultado sin volver a pedirlo., Lo mínimo que el mapa necesita para pintar un resultado sin volver a pedirlo. (+21 more)
+Cohesion: 0.11
+Nodes (21): extract_destination_address(), extract_pickup_address(), normalize_colombian_address(), Extrae dirección de recogida del texto libre.     Retorna (dirección, None) o (, Extrae dirección de destino del texto libre., Solo la vía del punto exacto (compatibilidad)., Normaliza al formato colombiano estándar.     'carrera cuarta a el # 17 b 28' →, Normaliza al formato colombiano estándar.     'carrera cuarta a el # 17 b 28' → (+13 more)
 
 ### Community 186 - "Community 186"
 Cohesion: 0.14
@@ -1147,8 +1181,8 @@ Cohesion: 0.14
 Nodes (13): 10. Referencias, 1. Punto de partida, 2. Compilar `mod_audio_stream` desde cero, 3. Binario oficial v1.0.3 (gratis, <10 canales), 4. Pivote de arquitectura: playback vía ESL `uuid_broadcast`, 5. Cadena de bugs de infraestructura (cada uno bloqueaba al siguiente), 6. Bug de carrera en el colgado (post-pivote, ya con todo lo anterior funcionando), 7. Qué se logró (funcional en producción, verificado con llamadas reales) (+5 more)
 
 ### Community 188 - "Community 188"
-Cohesion: 0.11
-Nodes (25): _accept_low_precision(), _build_context_question(), _build_disambiguation_question(), _build_house_number_question(), _cache_worthy(), _is_via_query(), bool, Pregunta específica para precisión de dirección: el geocoder devolvió el     ce (+17 more)
+Cohesion: 0.18
+Nodes (13): _accept_low_precision(), _cache_worthy(), _is_via_query(), bool, True si la query parece una vía (tiene keyword de calle/carrera/…)., Decide si un resultado de baja precisión (en _NEVER_AUTOACCEPT) es aceptable, Solo cachear resultados que tengan relación semántica con la query.     Previen, Verifica que el resultado de Google corresponde a la dirección del usuario, (+5 more)
 
 ### Community 189 - "Community 189"
 Cohesion: 0.18
@@ -1159,16 +1193,16 @@ Cohesion: 0.17
 Nodes (11): Canonical grammar, Colombian Urban Address Nomenclature — Verified Reference, EBNF-style grammar (for tokenizer/parser), Google Maps preferred format, Modifiers table, Open questions / UNVERIFIED, Popayán notes, Road types table (+3 more)
 
 ### Community 191 - "Community 191"
-Cohesion: 0.09
-Nodes (23): Request, validation_exception_handler(), LegacyToolAdapter, Any, str, Ejecuta la función legacy inyectando el contexto si es necesario          o sim, Envuelve herramientas antiguas que no siguen el contrato TOOL_SCHEMA/execute., Any (+15 more)
+Cohesion: 0.08
+Nodes (25): int, Request, RateLimitMiddleware, gateway/middleware.py — Rate limiting en memoria (dict + timestamp).  Simple i, Per-IP rate limiter.     max_requests: maximum requests per window.     window, BaseHTTPMiddleware, Request, main.py — Lyra Microservice Entry Point  ... [TRUNCATED FOR BREVITY - ANALISIS (+17 more)
 
 ### Community 192 - "Community 192"
 Cohesion: 0.40
 Nodes (10): _download(), fetch_denoise(), fetch_speaker(), fetch_vad(), main(), bool, int, Path (+2 more)
 
 ### Community 193 - "Community 193"
-Cohesion: 0.15
-Nodes (16): haversine(), Distancia en km entre dos coordenadas GPS (fórmula de Haversine).      Consoli, get_nearby_barrios(), get_nearby_landmarks(), _haversine(), infer_barrio_from_coords(), float, Distancia haversine en kilómetros. (+8 more)
+Cohesion: 0.21
+Nodes (20): _ajustar(), _clase(), construir(), continuar(), detectar(), ejecutar(), _falta(), _hora_de_tarde() (+12 more)
 
 ### Community 194 - "Community 194"
 Cohesion: 0.22
@@ -1179,8 +1213,8 @@ Cohesion: 0.29
 Nodes (7): Geocoding Pipeline: Cache→Google→Nominatim→CONTEXT_GATHERING, intellitaxi.yaml — TaxBelalcazar Telephony Project Config, nexiservice.yaml — NexiService Colombia Project Config, personalities.yaml — Global Personality Catalog (lyra, nexo), rentus.yaml — Rentus Real Estate Assistant Project Config, response_templates.yaml — Response Template Bank (lyra, nexo, sena personalities), Projects in Production (NexiService, Rentus, IntelliTaxi)
 
 ### Community 196 - "Community 196"
-Cohesion: 0.17
-Nodes (12): El usuario pide cercanía física ("algo cerca", "por aquí")., El usuario pide cercanía física ("algo cerca", "por aquí")., El usuario pide cercanía física ("algo cerca", "por aquí")., El usuario pide cercanía física ("algo cerca", "por aquí")., El usuario pide cercanía física ("algo cerca", "por aquí")., El usuario pide cercanía física ("algo cerca", "por aquí")., El usuario pide cercanía física ("algo cerca", "por aquí")., El usuario pide cercanía física ("algo cerca", "por aquí"). (+4 more)
+Cohesion: 0.08
+Nodes (24): El usuario pide cercanía física ("algo cerca", "por aquí")., El usuario pide cercanía física ("algo cerca", "por aquí")., Mensaje para el caso "entendí la forma, pero esto no existe aquí".      Es dis, Mensaje para el caso "entendí la forma, pero esto no existe aquí".      Es dis, El usuario pide cercanía física ("algo cerca", "por aquí")., El usuario pide cercanía física ("algo cerca", "por aquí")., Mensaje para el caso "entendí la forma, pero esto no existe aquí".      Es disti, Mensaje para el caso "entendí la forma, pero esto no existe aquí".      Es disti (+16 more)
 
 ### Community 197 - "Community 197"
 Cohesion: 0.36
@@ -1191,20 +1225,20 @@ Cohesion: 0.22
 Nodes (9): _mock_partes(), Fija lo que devuelve cada proveedor de reverse geocoding., Con vía y barrio de Google, Nominatim ni se consulta., Google resolvió la vía pero no el barrio → lo aporta OSM, mismo punto., Un barrio no es una dirección: 'street' queda en None., test_location_completa_el_barrio_con_nominatim(), test_location_prefiere_google(), test_location_sin_via_devuelve_solo_barrio() (+1 more)
 
 ### Community 199 - "Community 199"
-Cohesion: 0.17
-Nodes (19): GeoCandidate, GeoResolution, in_urban_bbox(), in_wide_bbox(), LocationType, bool, float, core/geo_types.py — Tipos del pipeline de geocodificación.  Separación de resp (+11 more)
+Cohesion: 0.22
+Nodes (13): LocationType, _db_get(), _google_location_type(), _pred_precision(), float, LocationType, Deriva precisión de los `types` de la predicción., Deriva precisión de los `types` de la predicción. (+5 more)
 
 ### Community 200 - "Community 200"
 Cohesion: 0.18
 Nodes (9): DummyTransport, Regresión: uuid_kill debe completarse aunque _hangup() se cancele a mitad de ca, uuid_kill lento — deja tiempo de cancelar la tarea que lo espera., asyncio.shield debe dejar correr uuid_kill aunque la tarea que lo     invoca se, Red de seguridad: _shutdown() cuelga el canal aunque _hangup() nunca     se hay, _runtime(), SlowFakeESL, test_kill_channel_survives_task_cancellation() (+1 more)
 
 ### Community 201 - "Community 201"
-Cohesion: 0.29
-Nodes (7): _broadened_word(), Palabra honesta para el resultado cuando el rubro es más amplio que lo pedido., Palabra honesta para el resultado cuando el rubro es más amplio que lo pedido., Palabra honesta para el resultado cuando el rubro es más amplio que lo pedido., Palabra honesta para el resultado cuando el rubro es más amplio que lo pedido., Palabra honesta para el resultado cuando el rubro es más amplio que lo pedido., test_palabra_honesta_cuando_el_rubro_es_mas_amplio()
+Cohesion: 0.18
+Nodes (13): bytes, str, _collect(), TTS streaming: caché de frases y troceo (la síntesis real se aísla)., test_cache_hit_avoids_synthesis(), test_empty_text_produces_nothing(), test_normalization_shares_cache_key(), TTS streaming por oración — edge-tts incremental → PCM 8 kHz mono.  edge-tts ( (+5 more)
 
 ### Community 202 - "Community 202"
-Cohesion: 0.17
-Nodes (12): find_businesses_offering(), open_business_web(), Negocios que prestan un servicio concreto.      `search_businesses` mira el no, Negocios que prestan un servicio concreto.      `search_businesses` mira el no, Negocios que prestan un servicio concreto.      `search_businesses` mira el no, Negocios que prestan un servicio concreto.      `search_businesses` mira el no, La fecha real detrás de "hoy", "mañana" o una fecha ya escrita.      Existe po, Obtiene la URL de la página web o red social de un negocio para abrirla. (+4 more)
+Cohesion: 0.06
+Nodes (36): _handle_general_info(), Preguntas sobre la plataforma misma: qué es, cómo se registra uno, qué módulos h, Preguntas sobre la plataforma misma: qué es, cómo se registra uno, qué módulos h, Preguntas sobre la plataforma misma: qué es, cómo se registra uno, qué módulos h, Preguntas sobre la plataforma misma: qué es, cómo se registra uno, qué módulos h, Preguntas sobre la plataforma misma: qué es, cómo se registra uno, qué módulos h, navigate_to_company(), str (+28 more)
 
 ### Community 203 - "Community 203"
 Cohesion: 0.46
@@ -1215,12 +1249,12 @@ Cohesion: 0.25
 Nodes (7): Decisiones sobre ítems no validados del spec (§5), Eliminado (V1 completo), Go-live pendiente (infra, no código), Lo que NO cambió (checklist §4 del spec — verificado con git diff vacío), Lyra Voice V2 — Implementación (2026-07-19), Mapa spec → código, Verificación
 
 ### Community 205 - "Community 205"
-Cohesion: 0.10
-Nodes (22): allowed_tools(), allows(), load(), offer(), query_for(), orchestrator/interceptors/schoolsena_caps.py — Qué puede hacer Nexo por ESTE usu, La consulta habilitada para la capacidad, o None si ninguna lo está., La consulta habilitada para la capacidad, o None si ninguna lo está. (+14 more)
+Cohesion: 0.12
+Nodes (19): allows(), load(), offer(), query_for(), orchestrator/interceptors/schoolsena_caps.py — Qué puede hacer Nexo por ESTE usu, La consulta habilitada para la capacidad, o None si ninguna lo está., La consulta habilitada para la capacidad, o None si ninguna lo está., True/False según los permisos efectivos; None si no se conocen (decide el backen (+11 more)
 
 ### Community 206 - "Community 206"
-Cohesion: 0.10
-Nodes (21): _handle_conversational(), Engancha la respuesta con lo que la conversación ya tenía abierto.      Un asi, Engancha la respuesta con lo que la conversación ya tenía abierto.      Un asi, Conversación: saludos, agradecimientos, preguntas sobre el propio asistente., Conversación: saludos, agradecimientos, preguntas sobre el propio asistente., Conversación: saludos, agradecimientos, preguntas sobre el propio asistente., Conversación: saludos, agradecimientos, preguntas sobre el propio asistente., Engancha la respuesta con lo que la conversación ya tenía abierto.      Un asi (+13 more)
+Cohesion: 0.06
+Nodes (36): _frame_matches(), _handle_conversational(), _is_awaiting_service_selection(), _is_business_owner(), Engancha la respuesta con lo que la conversación ya tenía abierto.      Un asi, Engancha la respuesta con lo que la conversación ya tenía abierto.      Un asi, Conversación: saludos, agradecimientos, preguntas sobre el propio asistente., Conversación: saludos, agradecimientos, preguntas sobre el propio asistente. (+28 more)
 
 ### Community 207 - "Community 207"
 Cohesion: 0.29
@@ -1239,8 +1273,8 @@ Cohesion: 0.27
 Nodes (9): acted_entity(), check_turn(), IntentSpy, plain(), str, scripts/eval_dialogo.py — Conversaciones completas por el camino real de /chat., Lee la intención con la que el interceptor atendió el turno., run() (+1 more)
 
 ### Community 211 - "Community 211"
-Cohesion: 0.17
-Nodes (12): Mensaje para el caso "entendí la forma, pero esto no existe aquí".      Es dis, Mensaje para el caso "entendí la forma, pero esto no existe aquí".      Es dis, Mensaje para el caso "entendí la forma, pero esto no existe aquí".      Es disti, Mensaje para el caso "entendí la forma, pero esto no existe aquí".      Es disti, Mensaje para el caso "entendí la forma, pero esto no existe aquí".      Es disti, Mensaje para el caso "entendí la forma, pero esto no existe aquí".      Es disti, Mensaje para el caso "entendí la forma, pero esto no existe aquí".      Es disti, Mensaje para el caso "entendí la forma, pero esto no existe aquí".      Es disti (+4 more)
+Cohesion: 0.25
+Nodes (17): _download(), download_media_by_id(), download_media_by_url(), download_media_via_backend(), _get_bytes(), normalize_media_mime(), bytes, int (+9 more)
 
 ### Community 212 - "Community 212"
 Cohesion: 0.21
@@ -1252,31 +1286,31 @@ Nodes (14): present_instructores(), present_nomina(), Quien tiene contrato en es
 
 ### Community 215 - "Community 215"
 Cohesion: 0.18
-Nodes (11): (tipo de establecimiento, [requisitos]) que expresa una petición.      "recomi, (tipo de establecimiento, [requisitos]) que expresa una petición.      "recomi, (tipo de establecimiento, [requisitos]) que expresa una petición.      "recomi, (tipo de establecimiento, [requisitos]) que expresa una petición.      "recomi, request_constraints(), test_la_recomendacion_separa_tipo_y_requisitos(), test_un_requisito_repetido_cuenta_una_vez(), test_un_tipo_de_establecimiento_mas_estrecho_que_la_categoria_es_obligatorio() (+3 more)
+Nodes (15): GroundedConcept, str, clear_cache(), _clone(), _default_completion(), _parse(), core/semantic/llm_resolver.py — Etapa C: traducir una necesidad al catálogo real, Traduce una necesidad expresada en lenguaje natural a categorías reales.      De (+7 more)
 
 ### Community 216 - "Community 216"
 Cohesion: 0.15
 Nodes (16): bool, str, asks_for_care(), health_concern(), health_reply(), core/semantic/health.py — Cuando alguien cuenta un síntoma.  "Hace días me est, alarm' | 'concern' si el mensaje relata un síntoma; None si no., alarm' | 'concern' si el mensaje relata un síntoma; None si no. (+8 more)
 
 ### Community 217 - "Community 217"
-Cohesion: 0.16
-Nodes (11): _has(), _offer(), Qué puede pedir este rol: frase corta y respuestas rápidas., Qué puede pedir este rol: frase corta y respuestas rápidas., Qué puede pedir este rol: frase corta y respuestas rápidas., Qué puede pedir este rol: frase corta y respuestas rápidas., Alguna palabra clave aparece al INICIO de una palabra del texto.      La búsqu, Qué puede pedir este rol: frase corta y respuestas rápidas. (+3 more)
+Cohesion: 0.33
+Nodes (6): _offer(), Qué puede pedir este rol: frase corta y respuestas rápidas., Qué puede pedir este rol: frase corta y respuestas rápidas., Qué puede pedir este rol: frase corta y respuestas rápidas., Qué puede pedir este rol: frase corta y respuestas rápidas., Qué puede pedir este rol: frase corta y respuestas rápidas.
 
 ### Community 219 - "Community 219"
 Cohesion: 0.22
 Nodes (9): Inyecta un catálogo (pruebas, o precarga desde otro proceso)., Invalida la caché para que se relea de la base., Inyecta un catálogo (pruebas, o precarga desde otro proceso)., Inyecta un catálogo (pruebas, o precarga desde otro proceso)., Invalida la caché para que se relea de la base., Invalida la caché para que se relea de la base., reset_catalog(), set_catalog() (+1 more)
 
 ### Community 220 - "Community 220"
-Cohesion: 0.29
-Nodes (7): geocode(), Shortcut para resolución directa (sin CONTEXT_GATHERING interactivo).     Retor, Shortcut para resolución directa (sin CONTEXT_GATHERING interactivo).     Retor, Shortcut para resolución directa (sin CONTEXT_GATHERING interactivo).     Retor, Shortcut para resolución directa (sin CONTEXT_GATHERING interactivo).     Retor, Shortcut para resolución directa (sin CONTEXT_GATHERING interactivo).     Retor, Shortcut para resolución directa (sin CONTEXT_GATHERING interactivo).     Retor
+Cohesion: 0.12
+Nodes (14): geocode(), Shortcut para resolución directa (sin CONTEXT_GATHERING interactivo).     Retor, Shortcut para resolución directa (sin CONTEXT_GATHERING interactivo).     Retor, Shortcut para resolución directa (sin CONTEXT_GATHERING interactivo).     Retor, Shortcut para resolución directa (sin CONTEXT_GATHERING interactivo).     Retor, Shortcut para resolución directa (sin CONTEXT_GATHERING interactivo).     Retor, Shortcut para resolución directa (sin CONTEXT_GATHERING interactivo).     Retor, bool (+6 more)
 
 ### Community 223 - "Community 223"
-Cohesion: 0.17
-Nodes (13): decide(), Decision, _looks_like_noise(), bool, str, orchestrator/escalation.py — Cuándo un turno merece ir al modelo externo.  Lle, Teclazos ("asdsasaddas"), símbolos o una sola letra: nada que interpretar., ¿Este turno, que nada local resolvió, debe ir al modelo? (+5 more)
+Cohesion: 0.24
+Nodes (10): decide(), Decision, _looks_like_noise(), bool, str, orchestrator/escalation.py — Cuándo un turno merece ir al modelo externo.  Lle, Teclazos ("asdsasaddas"), símbolos o una sola letra: nada que interpretar., ¿Este turno, que nada local resolvió, debe ir al modelo? (+2 more)
 
 ### Community 225 - "Community 225"
-Cohesion: 0.12
-Nodes (21): barrio_de_coordenadas(), barrios_disponibles(), _cargar(), _clave(), comuna_de_barrio(), float, int, str (+13 more)
+Cohesion: 0.29
+Nodes (7): barrios_disponibles(), comuna_de_barrio(), str, Comuna del barrio según la misma capa oficial., Nombres de barrio que cubre la capa (para diagnóstico y tests)., test_catalogo_de_barrios_cargado(), test_comuna_del_barrio()
 
 ### Community 226 - "Community 226"
 Cohesion: 0.22
@@ -1287,20 +1321,24 @@ Cohesion: 0.31
 Nodes (8): check(), Conv, main(), num(), out(), preguntas_db(), scripts/e2e_school_formularios.py — Fase 7: formularios y eventos de punta a pun, sql()
 
 ### Community 228 - "Community 228"
-Cohesion: 0.35
-Nodes (11): _close(), fold(), is_navigation_request(), match_section(), bool, str, _query_terms(), orchestrator/navigation.py — Navegar a secciones reales de la aplicación.  El (+3 more)
+Cohesion: 0.18
+Nodes (19): _close(), fold(), is_navigation_request(), match_section(), navigation_reply(), bool, str, _query_terms() (+11 more)
 
 ### Community 229 - "Community 229"
-Cohesion: 0.18
-Nodes (11): _closest_service(), Helper para resolver el ID de un servicio en un negocio con búsqueda ultra-flexi, Helper para resolver el ID de un servicio en un negocio con búsqueda ultra-flexi, Helper para resolver el ID de un servicio en un negocio con búsqueda ultra-flexi, Helper para resolver el ID de un servicio en un negocio con búsqueda ultra-flexi, El servicio del negocio que más se parece a lo que pidió el usuario.      Comp, Helper para resolver el ID de un servicio en un negocio con búsqueda ultra-flexi, Helper para resolver el ID de un servicio en un negocio con búsqueda ultra-flexi (+3 more)
+Cohesion: 0.13
+Nodes (9): bool, True si sabemos qué quiere el usuario, aunque no haya resultados., True si sabemos qué quiere el usuario, aunque no haya resultados., True si sabemos qué quiere el usuario, aunque no haya resultados., ¿Hay un objetivo abierto esperando un dato concreto?, Vuelve a poner en curso la reserva estacionada, si la hay., True si sabemos qué quiere el usuario, aunque no haya resultados., ¿Hay un objetivo abierto esperando un dato concreto? (+1 more)
+
+### Community 230 - "Community 230"
+Cohesion: 0.40
+Nodes (5): ConversationState, Con una ranura abierta, cualquier texto acababa guardándose como su valor.     A, Lectura dialógica aislada, sin el resto del router., responde(), test_una_pregunta_no_se_guarda_como_si_fuera_el_dato()
 
 ### Community 231 - "Community 231"
 Cohesion: 0.12
 Nodes (15): 1. Correcciones (causa → solución), 2. Evidencia de reservas (servicios locales reales, sin mocks), 3. Autorización dinámica verificada (usuarios reales, backend 8005), 4. Métricas, 5. Errores que quedan, 6. Datos locales tocados, Continuidad después del login, "De esos cuatros… pescado" → "No encontré cuatros pescado" (+7 more)
 
 ### Community 232 - "Community 232"
-Cohesion: 0.50
-Nodes (4): Busca en el historial menciones de servicios, profesionales o negocios en contex, Busca en el historial menciones de servicios, profesionales o negocios en contex, Busca en el historial menciones de servicios, profesionales o negocios en contex, _recover_last_appointment_entities()
+Cohesion: 0.27
+Nodes (12): Request, str, _check_key(), crm_assist(), crm_llamada(), CrmAssistRequest, CrmLlamadaRequest, _parse_json() (+4 more)
 
 ### Community 233 - "Community 233"
 Cohesion: 0.50
@@ -1315,8 +1353,8 @@ Cohesion: 0.50
 Nodes (4): descripcion, grupo, ruta, AULA_VIRTUAL_APRENDIZ_ACTIVIDADES
 
 ### Community 237 - "Community 237"
-Cohesion: 0.18
-Nodes (10): Recomienda el speechTimeout de Twilio basado en el perfil del usuario., Recomienda el speechTimeout de Twilio basado en el perfil del usuario., Recomienda el speechTimeout de Twilio basado en el perfil del usuario., Recomienda el speechTimeout de Twilio basado en el perfil del usuario., Recomienda el speechTimeout de Twilio basado en el perfil del usuario., Recomienda el speechTimeout de Twilio basado en el perfil del usuario., Recomienda el speechTimeout de Twilio basado en el perfil del usuario., Recomienda el speechTimeout de Twilio basado en el perfil del usuario. (+2 more)
+Cohesion: 0.15
+Nodes (12): 10. Pendientes reales, 11. Agregado: varias operaciones en un mensaje (`schoolsena_plan.py`), 1. Relación eventos ↔ formularios (investigada antes de implementar), 2. Constructor conversacional (mismo contrato que el front), 3. Referencias a registros (`state["entidades"]`), 4. Vínculo conversacional, 5. Seguridad, 6. Frontend (School) (+4 more)
 
 ### Community 238 - "Community 238"
 Cohesion: 0.50
@@ -1327,8 +1365,8 @@ Cohesion: 0.26
 Nodes (12): bool, float, str, _echo_tokens(), is_stt_hallucination(), looks_like_bot_echo(), normalize_transcript(), Filtros de texto post-STT — capa barata ya probada en producción.  Se conserva (+4 more)
 
 ### Community 241 - "Community 241"
-Cohesion: 0.07
-Nodes (40): delete_session(), export_sessions(), list_sessions(), Export sessions (basic JSON export)., Get full session with messages., Delete a session and its messages., List conversations (sessions) with pagination., Session aggregate stats. (+32 more)
+Cohesion: 0.08
+Nodes (27): delete_session(), export_sessions(), list_sessions(), Export sessions (basic JSON export)., Get full session with messages., Delete a session and its messages., List conversations (sessions) with pagination., Session aggregate stats. (+19 more)
 
 ### Community 242 - "Community 242"
 Cohesion: 0.50
@@ -1340,11 +1378,11 @@ Nodes (4): descripcion, grupo, ruta, AULA_VIRTUAL_APRENDIZ
 
 ### Community 244 - "Community 244"
 Cohesion: 0.13
-Nodes (15): _db_set(), _extract_geo_context(), handle_user_context(), Extrae el término geográfico útil del texto libre del usuario para enrichment., Extrae el término geográfico útil del texto libre del usuario para enrichment., Extrae el término geográfico útil del texto libre del usuario para enrichment., Procesa respuesta del usuario a CONTEXT_GATHERING o NEEDS_DISAMBIGUATION., Procesa respuesta del usuario a CONTEXT_GATHERING o NEEDS_DISAMBIGUATION. (+7 more)
+Nodes (24): GeoResolution, _build_context_question(), _build_disambiguation_question(), _build_house_number_question(), handle_user_context(), int, Pregunta específica para precisión de dirección: el geocoder devolvió el     ce, Construye pregunta SOLO con datos reales de los candidatos.     Solo se llama c (+16 more)
 
 ### Community 245 - "Community 245"
-Cohesion: 0.13
-Nodes (15): _handle_semantic_clarify(), El sistema entendió la forma del mensaje pero no encontró a qué se refiere., El sistema entendió la forma del mensaje pero no encontró a qué se refiere., El sistema entendió la forma del mensaje pero no encontró a qué se refiere., El sistema entendió la forma del mensaje pero no encontró a qué se refiere., El sistema entendió la forma del mensaje pero no encontró a qué se refiere., El sistema entendió la forma del mensaje pero no encontró a qué se refiere., Los rubros que sí existen, para que el "no lo tengo" venga con una salida. (+7 more)
+Cohesion: 0.15
+Nodes (13): _find_anchored_id_in_messages(), _get_recent_user_messages(), int, Busca el ultimo ID anclado [ID: X] o [BIZ: X] en el historial visible., Busca el ultimo ID anclado [ID: X] o [BIZ: X] en el historial visible., Busca el ultimo ID anclado [ID: X] o [BIZ: X] en el historial visible., Recupera los detalles de una reserva pendiente de confirmación., Recupera los detalles de una reserva pendiente de confirmación. (+5 more)
 
 ### Community 246 - "Community 246"
 Cohesion: 0.50
@@ -1395,8 +1433,8 @@ Cohesion: 0.04
 Nodes (73): _build(), _closeness(), _concept_hits(), _content_words(), day_label(), _fold_repeats(), _follow_up(), is_student_reading() (+65 more)
 
 ### Community 259 - "Community 259"
-Cohesion: 0.33
-Nodes (6): check(), Conv, main(), scripts/e2e_school_continuidad.py — Continuidad conversacional en School (servic, sql(), url()
+Cohesion: 0.26
+Nodes (7): _correr(), FakeESL, Llamadas grabadas del CRM por FreeSWITCH (services/telephony/crm_calls.py)., test_asesor_no_contesta(), test_cliente_no_contesta_sin_grabacion(), test_falla_tecnica_de_la_central(), test_llamada_completa_sube_grabacion_con_duracion()
 
 ### Community 260 - "Community 260"
 Cohesion: 0.50
@@ -1423,8 +1461,8 @@ Cohesion: 0.20
 Nodes (10): Elegir no es sólo decir un número: se acepta, se prefiere, se da el visto     bu, Elegir no es sólo decir un número: se acepta, se prefiere, se da el visto     b, "Ese me sirve" con seis opciones delante no identifica ninguna. Preguntar     cu, "Ese me sirve" con seis opciones delante no identifica ninguna. Preguntar     c, _state_with_results(), test_comparacion_entre_resultados_no_reinicia_la_busqueda(), test_conformidad_en_lenguaje_natural(), test_referencia_por_nombre_parcial() (+2 more)
 
 ### Community 266 - "Community 266"
-Cohesion: 0.33
-Nodes (6): _handle_general_info(), Preguntas sobre la plataforma misma: qué es, cómo se registra uno, qué módulos h, Preguntas sobre la plataforma misma: qué es, cómo se registra uno, qué módulos h, Preguntas sobre la plataforma misma: qué es, cómo se registra uno, qué módulos h, Preguntas sobre la plataforma misma: qué es, cómo se registra uno, qué módulos h, Preguntas sobre la plataforma misma: qué es, cómo se registra uno, qué módulos h
+Cohesion: 0.29
+Nodes (9): Motor de voz reutilizable en cualquier proyecto Lyra.      STT: OpenAI Whisper, Motor de voz reutilizable en cualquier proyecto Lyra.      STT: OpenAI gpt-4o-, VoiceEngine, _engine_with_openai_key(), STT del canal de navegador (core/voice_engine): el sistema usa gpt-4o-mini-tran, test_openrouter_key_disables_stt(), test_stt_model_is_gpt_4o_mini_transcribe(), test_transcribe_calls_openai_with_gpt4o_and_json() (+1 more)
 
 ### Community 268 - "Community 268"
 Cohesion: 0.50
@@ -1831,8 +1869,8 @@ Cohesion: 0.25
 Nodes (8): _presented_from(), Lo que se le mostró al usuario, en orden, para resolver 'el primero'., Lo que se le mostró al usuario, en orden, para resolver 'el primero'., Lo que se le mostró al usuario, en orden, para resolver 'el primero'., Lo que se le mostró al usuario, en orden, para resolver 'el primero'., Lo que se le mostró al usuario, en orden, para resolver 'el primero'., Lo que se le mostró al usuario, en orden, para resolver 'el primero'., Lo que se le mostró al usuario, en orden, para resolver 'el primero'.
 
 ### Community 369 - "Community 369"
-Cohesion: 0.25
-Nodes (8): Recupera tanto la ciudad como la categoría de la última búsqueda desde los tool, Recupera tanto la ciudad como la categoría de la última búsqueda desde los tool, Recupera tanto la ciudad como la categoría de la última búsqueda desde los tool, Recupera la ciudad sugerida en el último mensaje de la herramienta o del asisten, Recupera la ciudad sugerida en el último mensaje de la herramienta o del asisten, Recupera la ciudad sugerida en el último mensaje de la herramienta o del asisten, _recover_last_search_args_from_history(), _recover_suggested_city_from_history()
+Cohesion: 0.14
+Nodes (14): Recupera tanto la ciudad como la categoría de la última búsqueda desde los tool, Recupera tanto la ciudad como la categoría de la última búsqueda desde los tool, Recupera tanto la ciudad como la categoría de la última búsqueda desde los tool, Recupera la ciudad sugerida en el último mensaje de la herramienta o del asisten, Recupera la ciudad sugerida en el último mensaje de la herramienta o del asisten, Recupera la ciudad sugerida en el último mensaje de la herramienta o del asisten, _recover_last_search_args_from_history(), _recover_suggested_city_from_history() (+6 more)
 
 ### Community 370 - "Community 370"
 Cohesion: 0.15
@@ -1840,7 +1878,7 @@ Nodes (13): crear_evento(), crear_formulario(), _escribir(), estado_formulario()
 
 ### Community 371 - "Community 371"
 Cohesion: 0.25
-Nodes (6): Aislamiento entre SchoolSena y NexiService durante todo el ciclo de una petición, Un turno de School no consulta el router/semántica de NexiService (ni vt_inventa, Si por error una petición de School llegara al interceptor de NexiService,, test_school_no_pasa_por_la_comprension_de_nexiservice(), test_un_despacho_mal_registrado_se_detecta_y_no_llega_al_usuario(), _token()
+Nodes (9): _is_keyboard_mash(), _is_spam(), Detecta de forma AGRESIVA si el texto es basura / spam / mash de teclado., Una sola 'palabra' que es un teclazo: consonantes seguidas, sin vocales o un pat, Detecta de forma AGRESIVA si el texto es basura / spam / mash de teclado., Detecta de forma AGRESIVA si el texto es basura / spam / mash de teclado., Detecta de forma AGRESIVA si el texto es basura / spam / mash de teclado., Una sola 'palabra' que es un teclazo: consonantes seguidas, sin vocales o un pat (+1 more)
 
 ### Community 372 - "Community 372"
 Cohesion: 0.33
@@ -1855,20 +1893,20 @@ Cohesion: 0.33
 Nodes (6): _price_summary(), El precio contado como dato, no como catálogo repetido.      Se dice desde cuá, El precio contado como dato, no como catálogo repetido.      Se dice desde cuá, El precio contado como dato, no como catálogo repetido.      Se dice desde cuá, El precio contado como dato, no como catálogo repetido.      Se dice desde cuá, El precio contado como dato, no como catálogo repetido.      Se dice desde cuá
 
 ### Community 376 - "Community 376"
-Cohesion: 0.40
-Nodes (5): Los precios llegan de MySQL como `Decimal`, que no es JSON. Guardarlos sin     c, Los precios llegan de MySQL como `Decimal`, que no es JSON. Guardarlos sin, Los precios llegan de MySQL como `Decimal`, que no es JSON. Guardarlos sin, Los precios llegan de MySQL como `Decimal`, que no es JSON. Guardarlos sin, test_el_contexto_con_precios_se_puede_persistir()
+Cohesion: 0.22
+Nodes (9): Resuelve el nombre de la personalidad activa desde project_config., Resuelve el nombre de la personalidad activa desde project_config., Resuelve el nombre de la personalidad activa desde project_config., Atajo para generate_response con resolución automática de personalidad., Atajo para generate_response con resolución automática de personalidad., Atajo para generate_response con resolución automática de personalidad., Atajo para generate_response con resolución automática de personalidad., _resolve_personality() (+1 more)
 
 ### Community 377 - "Community 377"
 Cohesion: 0.60
 Nodes (4): decode_unverified(), str, core/auth_claims.py — Lectura de claims del JWT que reenvía el front.  Lyra no c, roles_from_token()
 
 ### Community 378 - "Community 378"
-Cohesion: 0.40
-Nodes (4): enforce(), str, orchestrator/project_scope.py — Comprobación de que una respuesta pertenece al p, Devuelve la respuesta si es del proyecto pedido; si no, una del proyecto correct
+Cohesion: 0.06
+Nodes (40): ChatResponse, is_stale(), bool, ¿El hilo lleva tanto tiempo parado que ya no es la misma conversación?, ¿El hilo lleva tanto tiempo parado que ya no es la misma conversación?, enforce(), str, orchestrator/project_scope.py — Comprobación de que una respuesta pertenece al p (+32 more)
 
 ### Community 379 - "Community 379"
-Cohesion: 0.50
-Nodes (4): Recupera la lista de negocios mencionados en el historial.     Busca tanto en r, Recupera la lista de negocios mencionados en el historial.     Busca tanto en r, Recupera la lista de negocios mencionados en el historial.     Busca tanto en r, _recover_last_businesses_from_history()
+Cohesion: 0.25
+Nodes (8): _extract_date(), Extrae la fecha del texto. Soporta relativos y fechas específicas., Extrae la fecha del texto. Soporta relativos, días de la semana y fechas., Extrae la fecha del texto. Soporta relativos y fechas específicas., Extrae la fecha del texto. Soporta relativos y fechas específicas., Extrae la fecha del texto. Soporta relativos, días de la semana y fechas., Extrae la fecha del texto. Soporta relativos, días de la semana y fechas., Extrae la fecha del texto. Soporta relativos, días de la semana y fechas.
 
 ### Community 380 - "Community 380"
 Cohesion: 0.33
@@ -1902,6 +1940,10 @@ Nodes (4): get_nomina_resumen(), Gets a payroll summary for the company/center.,
 Cohesion: 0.50
 Nodes (4): get_notas(), Gets grades for the authenticated student., Gets grades for the authenticated student., Gets grades for the authenticated student.
 
+### Community 389 - "Community 389"
+Cohesion: 0.29
+Nodes (5): core/config.py — Configuración centralizada desde .env con pydantic-settings., bool, _is_greeting_only(), NLU de turno — extracción de spans con Structured Outputs (spec §3.3).  El LLM, Saludo puro sin datos (preservado de V1).
+
 ### Community 390 - "Community 390"
 Cohesion: 0.67
 Nodes (3): Las fórmulas de apertura se acumulan sin cambiar de acto: "hola", "hola qué, Las fórmulas de apertura se acumulan sin cambiar de acto: "hola", "hola qué, test_los_saludos_se_reconocen_encadenados()
@@ -1922,20 +1964,76 @@ Nodes (3): La contraparte: si el usuario pidió algo concreto y no existe, se le
 Cohesion: 0.67
 Nodes (3): Escribir el nombre entero de una opción es la forma más natural de elegirla., Escribir el nombre entero de una opción es la forma más natural de elegirla., test_el_contexto_sobrevive_al_nombre_completo_de_un_negocio()
 
+### Community 395 - "Community 395"
+Cohesion: 0.29
+Nodes (7): _extract_geo_context(), Extrae el término geográfico útil del texto libre del usuario para enrichment., Extrae el término geográfico útil del texto libre del usuario para enrichment., Extrae el término geográfico útil del texto libre del usuario para enrichment., Extrae el término geográfico útil del texto libre del usuario para enrichment., Extrae el término geográfico útil del texto libre del usuario para enrichment., Extrae el término geográfico útil del texto libre del usuario para enrichment.
+
+### Community 398 - "Community 398"
+Cohesion: 0.29
+Nodes (7): _match_user_to_candidate(), Intenta mapear la respuesta del usuario a uno de los candidatos conocidos., Intenta mapear la respuesta del usuario a uno de los candidatos conocidos., Intenta mapear la respuesta del usuario a uno de los candidatos conocidos., Intenta mapear la respuesta del usuario a uno de los candidatos conocidos., Intenta mapear la respuesta del usuario a uno de los candidatos conocidos., Intenta mapear la respuesta del usuario a uno de los candidatos conocidos.
+
+### Community 399 - "Community 399"
+Cohesion: 0.38
+Nodes (6): str, format_transcript(), _interrogative_at(), core/semantic/display_text.py — Cómo se MUESTRA en el chat lo que el usuario dic, Versión para mostrar de una transcripción de voz (no cambia las palabras)., test_lo_dictado_se_muestra_con_forma_sin_cambiar_palabras()
+
+### Community 400 - "Community 400"
+Cohesion: 0.29
+Nodes (7): allowed_tools(), allowed_tools(), Herramientas de datos que el modelo puede usar para este usuario; None si no se, Herramientas de datos que el modelo puede usar para este usuario; None si no se, Herramientas de datos que se le ofrecen al modelo según el rol de la sesión., Herramientas de datos que se le ofrecen al modelo.      Con las capacidades de, test_herramientas_segun_rol()
+
+### Community 401 - "Community 401"
+Cohesion: 0.29
+Nodes (7): classify(), Traduce lo que hizo Lyra a una etiqueta comparable con lo esperado., Traduce lo que hizo Lyra a una etiqueta comparable con lo esperado., Traduce lo que hizo Lyra a una etiqueta comparable con lo esperado., Traduce lo que hizo Lyra a una etiqueta comparable con lo esperado., Traduce lo que hizo Lyra a una etiqueta comparable con lo esperado., Traduce lo que hizo Lyra a una etiqueta comparable con lo esperado.
+
+### Community 402 - "Community 402"
+Cohesion: 0.40
+Nodes (6): celdas_de_anillo(), punto_en_anillo(), bool, float, Celdas cuyo centro cae dentro del anillo (ray casting)., Ray casting clásico; el anillo viene cerrado desde ArcGIS.
+
+### Community 403 - "Community 403"
+Cohesion: 0.40
+Nodes (5): main(), int, str, scripts/chat_battery.py — Batería conversacional reproducible contra /chat.  E, usage_rows()
+
+### Community 404 - "Community 404"
+Cohesion: 0.40
+Nodes (5): _extract_service_name(), Extrae el nombre del servicio dividiendo el texto por conectores y filtrando seg, Extrae el nombre del servicio dividiendo el texto por conectores y filtrando seg, Extrae el nombre del servicio dividiendo el texto por conectores y filtrando seg, Extrae el nombre del servicio dividiendo el texto por conectores y filtrando seg
+
+### Community 405 - "Community 405"
+Cohesion: 0.40
+Nodes (5): _extract_session_today(), date, Extrae la fecha base de la sesión para resolver expresiones relativas., Extrae la fecha base de la sesión para resolver expresiones relativas., Extrae la fecha base de la sesión para resolver expresiones relativas.
+
+### Community 406 - "Community 406"
+Cohesion: 0.40
+Nodes (5): navigate_to_company(), Indica al sistema que debe redirigir al usuario al perfil de una empresa., Indica al sistema que debe redirigir al usuario al perfil de una empresa., Indica al sistema que debe redirigir al usuario al perfil de una empresa., Indica al sistema que debe redirigir al usuario al perfil de una empresa.
+
+### Community 407 - "Community 407"
+Cohesion: 0.50
+Nodes (3): Grabadora server-side: mezcla near/far y escritura WAV., test_empty_recorder_writes_nothing(), test_mix_and_write()
+
+### Community 408 - "Community 408"
+Cohesion: 0.67
+Nodes (3): _partes(), (frase del formulario, frase del evento) dentro del mensaje., (frase del formulario, frase del evento) dentro del mensaje.
+
+### Community 409 - "Community 409"
+Cohesion: 0.67
+Nodes (3): preparar(), El título ya está: se prepara el borrador (sin guardar) en vez de crear un formu, El título ya está: se prepara el borrador (sin guardar) en vez de crear un formu
+
+### Community 411 - "Community 411"
+Cohesion: 0.67
+Nodes (3): _get_active_cities_data(), Retorna lista de ciudades con presencia REAL de negocios en NexiService (dinámic, Retorna lista de ciudades con presencia REAL de negocios en NexiService (dinámic
+
 ## Knowledge Gaps
-- **981 isolated node(s):** `int`, `Request`, `int`, `int`, `UploadFile` (+976 more)
+- **994 isolated node(s):** `int`, `Request`, `int`, `int`, `UploadFile` (+989 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **16 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **29 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `normalize()` connect `Context Builder & Prompt` to `Community 128`, `Community 258`, `LLM Engine & Middleware`, `Community 151`, `Streaming STT Pipeline`, `Orchestrator Tool Runner`, `Community 155`, `Community 160`, `SENA Interceptors`, `Colombian Address Extraction`, `Claude Dev Settings`, `Barge-In Interruption`, `Community 196`, `Community 205`, `Community 212`, `Community 86`, `Community 215`, `Community 216`, `Community 89`, `Community 223`, `Community 106`, `Community 108`, `Community 119`, `Community 126`?**
-  _High betweenness centrality (0.083) - this node is a cross-community bridge._
-- **Why does `ConversationState` connect `Community 80` to `Geocoding Types & Candidates`, `Community 131`, `Scheduling & Shared Utils`, `Community 135`, `Community 265`, `Community 394`, `Community 137`, `Voice Session State`, `Community 148`, `Orchestrator Tool Runner`, `Community 153`, `LLM Utility Functions`, `Colombian Address Extraction`, `Community 177`, `Claude Dev Settings`, `Community 72`, `Community 73`, `Community 76`, `Community 77`, `Community 86`, `Community 98`, `Community 106`, `Community 116`, `Community 119`, `Community 376`, `Community 126`?**
-  _High betweenness centrality (0.071) - this node is a cross-community bridge._
-- **Why does `get_connection()` connect `Community 241` to `App Config & Logging`, `Admin Config Management`, `Community 139`, `Address Normalization Core`, `Community 149`, `Navigation & UI Tools`, `Community 172`, `Barge-In Interruption`, `Community 199`, `Community 73`, `Community 202`, `Community 76`, `Community 80`, `Community 229`, `Community 109`, `Community 244`, `Community 119`, `Community 123`, `Community 126`?**
-  _High betweenness centrality (0.055) - this node is a cross-community bridge._
+- **Why does `normalize()` connect `LLM Engine & Middleware` to `Community 128`, `Community 258`, `Community 151`, `Streaming STT Pipeline`, `Community 155`, `Context Builder & Prompt`, `Community 160`, `SENA Interceptors`, `Streaming Pipeline Entry`, `Colombian Address Extraction`, `Claude Dev Settings`, `Barge-In Interruption`, `Community 196`, `Community 205`, `Community 206`, `Community 212`, `Community 86`, `Community 215`, `Community 216`, `Community 89`, `Community 223`, `Community 106`, `Community 108`, `Community 119`, `Community 126`?**
+  _High betweenness centrality (0.108) - this node is a cross-community bridge._
+- **Why does `get_connection()` connect `Community 123` to `Admin Config Management`, `Community 139`, `Community 403`, `LLM Engine & Middleware`, `Community 149`, `Community 411`, `Navigation & UI Tools`, `Community 159`, `Project Configurations`, `TTS Audio Router`, `Barge-In Interruption`, `Community 199`, `Community 73`, `Community 202`, `Community 80`, `Community 95`, `Community 107`, `Community 241`, `Community 119`, `Community 378`, `Community 126`?**
+  _High betweenness centrality (0.064) - this node is a cross-community bridge._
+- **Why does `ConversationState` connect `Community 80` to `Geocoding Types & Candidates`, `Community 131`, `Scheduling & Shared Utils`, `Community 135`, `Community 265`, `Community 394`, `Community 137`, `Voice Session State`, `Community 148`, `Community 153`, `Orchestrator Tool Runner`, `LLM Utility Functions`, `Colombian Address Extraction`, `Chat Service`, `Community 177`, `Claude Dev Settings`, `Community 72`, `Community 76`, `Community 77`, `Community 206`, `Community 86`, `Community 88`, `Community 98`, `Community 229`, `Community 230`, `Community 106`, `Community 116`, `Community 119`, `Community 123`, `Community 126`?**
+  _High betweenness centrality (0.056) - this node is a cross-community bridge._
 - **Are the 43 inferred relationships involving `ConversationState` (e.g. with `Analysis` and `Any`) actually correct?**
   _`ConversationState` has 43 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 81 inferred relationships involving `FrameContext` (e.g. with `CaptureEnhancer` and `StreamResampler`) actually correct?**
@@ -1943,4 +2041,4 @@ _Questions this graph is uniquely positioned to answer:_
 - **Are the 70 inferred relationships involving `BaseStage` (e.g. with `StreamResampler` and `bool`) actually correct?**
   _`BaseStage` has 70 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `int`, `Request`, `gateway/middleware.py — Rate limiting en memoria (dict + timestamp).  Simple i` to the rest of the system?**
-  _3603 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _3685 weakly-connected nodes found - possible documentation gaps or missing edges._
