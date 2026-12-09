@@ -80,8 +80,8 @@
     "semantic_hash": ""
   },
   "core/config.py": {
-    "mtime": 1793289525.7196164,
-    "ast_hash": "45f4e836a8877ecffa0705393a738337",
+    "mtime": 1795193238.003433,
+    "ast_hash": "57c4b474811f70ef4f307318ab27629d",
     "semantic_hash": ""
   },
   "core/conversation_repair.py": {
@@ -135,8 +135,8 @@
     "semantic_hash": ""
   },
   "main.py": {
-    "mtime": 1794892742.454327,
-    "ast_hash": "094a93b5bb42069b37081be9061b6e5b",
+    "mtime": 1795193238.0112436,
+    "ast_hash": "2e0a29029ab51d54e421d8d5067edca6",
     "semantic_hash": ""
   },
   "migrations/001_initial.sql": {
@@ -185,8 +185,8 @@
     "semantic_hash": ""
   },
   "orchestrator/interceptors/nexiservice.py": {
-    "mtime": 1794920006.1667233,
-    "ast_hash": "bf55f03cf63d52b1fa8636d5abd51e13",
+    "mtime": 1795038314.730533,
+    "ast_hash": "14d20ed606781748761216f28404369b",
     "semantic_hash": ""
   },
   "orchestrator/interceptors/schoolsena.py": {
@@ -255,8 +255,8 @@
     "semantic_hash": "ca63e79515c5b8a20d23ff162ebc4b1f"
   },
   "tools/nexiservice.py": {
-    "mtime": 1794921966.6503108,
-    "ast_hash": "5250efe66c81b3297a6e633bdef3a3b0",
+    "mtime": 1796852115.1098711,
+    "ast_hash": "7252c82f4cdf2dc2cedb9bc5fb5ac29a",
     "semantic_hash": ""
   },
   "tools/popayan_geodata.py": {
@@ -750,8 +750,8 @@
     "semantic_hash": ""
   },
   "services/voice/runtime.py": {
-    "mtime": 1792441032.684572,
-    "ast_hash": "5e9e4d4213564bb80d183987b25da493",
+    "mtime": 1795193238.0341034,
+    "ast_hash": "06ee41f827038649b1e48297dc899ac7",
     "semantic_hash": ""
   },
   "services/voice/stt_stream.py": {
@@ -1360,13 +1360,13 @@
     "semantic_hash": ""
   },
   "orchestrator/interceptors/schoolsena_forms.py": {
-    "mtime": 1794933147.3065588,
-    "ast_hash": "bcd8a898b2857defcee8edce193fca40",
+    "mtime": 1794937723.2918732,
+    "ast_hash": "6eca5a57125f9b60084d84802bd0583d",
     "semantic_hash": ""
   },
   "scripts/e2e_school_formularios.py": {
-    "mtime": 1794932248.4718258,
-    "ast_hash": "268e5205eef063454501c9b6fe241030",
+    "mtime": 1794937828.4620347,
+    "ast_hash": "a2e4f403feee12ef648232e7dede9ff3",
     "semantic_hash": ""
   },
   "scripts/e2e_school_navegador_f7.py": {
@@ -1380,8 +1380,8 @@
     "semantic_hash": ""
   },
   "tests/test_fase7_formularios.py": {
-    "mtime": 1794932686.905274,
-    "ast_hash": "ec71646672feab54bbe08d8100db000d",
+    "mtime": 1794937890.9722767,
+    "ast_hash": "518384ace1410ba99b7599566dd33a76",
     "semantic_hash": ""
   },
   "docs/AUDITORIA-LYRA-FASE6-2026-11-17.md": {
@@ -1390,8 +1390,38 @@
     "semantic_hash": ""
   },
   "eval/schoolsena_fase7_independiente.yaml": {
-    "mtime": 1794932356.5457158,
+    "mtime": 1795040476.0913582,
     "ast_hash": "d67bf1e52045b658ed2c6a1834dfd78a",
+    "semantic_hash": ""
+  },
+  "api/routers/crm.py": {
+    "mtime": 1795193237.9956434,
+    "ast_hash": "08244dbde81e60f1d15343324acd77e8",
+    "semantic_hash": ""
+  },
+  "orchestrator/interceptors/schoolsena_plan.py": {
+    "mtime": 1794937706.1024432,
+    "ast_hash": "fa4bd3ee8f9d3ba463459048eaef5f68",
+    "semantic_hash": ""
+  },
+  "services/telephony/crm_calls.py": {
+    "mtime": 1795193238.025866,
+    "ast_hash": "4b62c9be8673b120ee62c893b8da61c6",
+    "semantic_hash": ""
+  },
+  "tests/test_crm_llamadas.py": {
+    "mtime": 1795193238.0418134,
+    "ast_hash": "229c670f71405b62c6a5dfe443e3c24a",
+    "semantic_hash": ""
+  },
+  "docs/AUDITORIA-LYRA-FASE7-2026-11-17.md": {
+    "mtime": 1794938154.0859294,
+    "ast_hash": "dbd0a13b2023b53009cc48dc1dbfe9ef",
+    "semantic_hash": ""
+  },
+  "projects/crm.yaml": {
+    "mtime": 1795193238.0186765,
+    "ast_hash": "9d09f0de7126a44341b02d9fb883a1f1",
     "semantic_hash": ""
   }
 }
